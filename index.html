@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repo Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090c;--card:#111319;--text:#f3f0ea;--muted:#a29e96;--line:#ffffff1a;--accent:#e8b866;--ink:#171005}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.15}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+input,button,.btn{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:9px 20px;background:#ffffff0a;color:var(--text);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;transition:transform .2s ease-out,border-color .2s,background .2s}
+button:hover,.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}
+.hero{position:relative;min-height:88svh;display:flex;flex-direction:column;isolation:isolate}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 8%,#08090c99 45%,transparent 70%),linear-gradient(0deg,var(--bg),transparent 25%)}
+nav.wrap{margin-block:0;padding-top:20px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px}
+.brand{font:600 18px Sora,system-ui}
+.intro{margin:auto auto;padding-block:56px}
+h1{font-size:clamp(42px,8vw,92px);letter-spacing:-.035em;margin:0 0 18px;max-width:11ch;overflow-wrap:anywhere}
+.intro p{color:var(--muted);font-size:18px;max-width:46ch;margin:0 0 28px}
+.intro>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.intro>:nth-child(2){animation-delay:.1s}.intro>:nth-child(3){animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+#projects{padding:40px 20px 100px}
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.bar h2{font-size:clamp(28px,4vw,42px);margin:0}
+#search{width:min(340px,100%);cursor:text}
+#grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.slot{perspective:900px;transition:opacity .6s,translate .6s cubic-bezier(.2,.7,.2,1)}
+.js .slot:not(.in){opacity:0;translate:0 40px}
+.card{width:100%;height:100%;min-height:240px;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:12px;padding:26px;border-radius:22px;background:linear-gradient(160deg,#1a1d26,#0e1015);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 30px 50px -30px #000,inset 0 1px 0 #ffffff14;position:relative}
+.card:hover{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),#e8b86626,transparent 45%);opacity:0;transition:opacity .25s}
+.card:hover::before{opacity:1}
+.card h3{margin:0;font-size:23px;overflow-wrap:anywhere;transform:translateZ(40px)}
+.card p{margin:0;flex:1;color:var(--muted);transform:translateZ(20px)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--accent);transform:translateZ(30px)}
+.muted{color:var(--muted);font-size:14px}
+dialog{width:min(920px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);padding:24px}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:perspective(900px) rotateX(8deg) translateY(30px)}}
+dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+pre{background:#08090c;padding:14px;border-radius:12px;overflow:auto}
+iframe{width:100%;height:440px;border:1px solid var(--line);border-radius:12px;background:#fff}
+#readme{overflow-wrap:anywhere}#readme img{max-width:100%}#readme a{color:var(--accent)}
+#readme table{display:block;overflow:auto;border-collapse:collapse}#readme td,#readme th{border:1px solid var(--line);padding:4px 8px}
+.wide{width:100%;justify-content:center}input{cursor:text}label{display:block;margin:10px 0 4px;font-size:14px}
+.navbtns{display:flex;gap:8px}[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.row a{flex:1;color:var(--accent);overflow-wrap:anywhere}
+@media (max-width:700px){.hero::after{background:linear-gradient(0deg,var(--bg) 15%,#08090c99 55%,transparent)}.intro{margin:auto 0 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#stats{display:flex;flex-wrap:wrap;margin:0 0 32px;border-block:1px solid var(--line)}
+#stats div{flex:1;min-width:110px;padding:18px 0}
+#stats dt{color:var(--muted);font-size:14px}#stats dd{margin:0;font:600 30px Sora,system-ui;font-variant-numeric:tabular-nums}
+#stats:empty{display:none}
+footer.wrap{padding-block:28px 40px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <nav class="wrap" style="width:100%"><span class="brand" id="brand">Repo Hub</span><span class="navbtns"><button id="authBtn">Sign in</button><button id="addBtn" class="primary">+ Add repo</button></span></nav>
+  <div class="wrap intro" style="width:100%">
+    <h1 id="title">Repo Hub</h1>
+    <p id="tagline"></p>
+    <a class="btn primary" href="#projects">Explore projects</a>
+  </div>
+</header>
+<main class="wrap" id="projects">
+  <div class="bar"><h2>Projects</h2><input id="search" type="search" placeholder="Search projects" aria-label="Search projects"></div>
+  <dl id="stats"></dl>
+  <div id="status" class="muted" role="status">Loading...</div>
+  <div id="grid"></div>
+</main>
+<footer class="wrap"><span>Open-source projects, hosted on GitHub.</span><a href="#top">Back to top</a></footer>
+
+<dialog id="detail">
+  <button data-close>✕ Close</button>
+  <div id="body"></div>
+</dialog>
+
+<dialog id="auth">
+  <button data-close>✕ Close</button>
+  <h2>Sign in</h2>
+  <button id="google" class="primary wide">Continue with Google</button>
+  <p class="muted">or use your email</p>
+  <form id="emailForm">
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email" required class="wide">
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required class="wide">
+    <div class="actions"><button class="primary">Sign in</button><button type="button" id="signup">Create account</button><button type="button" id="reset">Forgot password</button></div>
+  </form>
+  <p id="authMsg" role="status"></p>
+</dialog>
+
+<dialog id="add">
+  <button data-close>✕ Close</button>
+  <h2>Add a repository</h2>
+  <p class="muted">Signed in as <span id="who"></span></p>
+  <form id="addForm"><label for="newRepo">GitHub URL or owner/repo</label><input id="newRepo" required class="wide"><div class="actions"><button class="primary">Submit for review</button><button type="button" id="signout">Sign out</button></div></form>
+  <p id="addMsg" role="status"></p>
+  <h3>Your submissions</h3><div id="mine"></div>
+  <div id="adminBox" hidden><h3>Waiting for approval</h3><div id="pending"></div><h3>Live community projects</h3><div id="live"></div></div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let config = {repos: []}, repos = [];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }));
+
+// GitHub allows 60 requests/hour without login, so cache for 1 hour
+async function gh(path, html) {
+  const key = 'gh:' + path;
+  let old;
+  try { old = JSON.parse(localStorage.getItem(key)); } catch {}
+  if (old && Date.now() - old.t < 3600000) return old.d;
+  const res = await fetch('https://api.github.com/' + path, {headers: {Accept: html ? 'application/vnd.github.html' : 'application/vnd.github+json'}});
+  if (!res.ok) { if (old) return old.d; throw new Error(res.status); }
+  const d = html ? await res.text() : await res.json();
+  try { localStorage.setItem(key, JSON.stringify({t: Date.now(), d})); } catch {}
+  return d;
+}
+
+const clean = s => s.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/, '').split('/').slice(0, 2).join('/');
+
+async function load() {
+  try {
+    config = await (await fetch('repos.json', {cache: 'no-store'})).json();
+  } catch {
+    $('status').textContent = 'Projects could not be loaded. Open this site through GitHub Pages or a local server, not by double-clicking the file.';
+    return;
+  }
+  $('brand').textContent = $('title').textContent = document.title = config.title || 'Repo Hub';
+  $('tagline').textContent = config.tagline || '';
+  const results = await Promise.allSettled(config.repos.map(r => gh('repos/' + clean(r))));
+  repos = results.filter(r => r.status === 'fulfilled').map(r => r.value);
+  const failed = config.repos.filter((_, i) => results[i].status === 'rejected');
+  $('status').textContent = failed.length ? 'Could not load (wrong name, private, or GitHub rate limit): ' + failed.join(', ') : '';
+  refresh();
+}
+
+function refresh() {
+  const stats = [['Projects', repos.length], ['Languages', new Set(repos.map(r => r.language).filter(Boolean)).size], ['GitHub stars', repos.reduce((n, r) => n + r.stargazers_count, 0).toLocaleString('en')]];
+  $('stats').innerHTML = repos.length ? stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') : '';
+  render();
+}
+
+function render() {
+  const q = $('search').value.toLowerCase();
+  $('grid').innerHTML = '';
+  repos.filter(r => [r.full_name, r.description, r.language, ...(r.topics || [])].join(' ').toLowerCase().includes(q)).forEach(r => {
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.innerHTML = `<button class="card"><h3>${esc(r.name)}</h3><p>${esc(r.description || 'No description')}</p>
+      <span class="meta"><span>${esc(r.language || 'Other')}</span><span>★ ${r.stargazers_count}</span></span></button>`;
+    const card = slot.firstElementChild;
+    card.onclick = () => open_(r);
+    if (!still && matchMedia('(hover:hover)').matches) {
+      card.onpointermove = e => {
+        const b = slot.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+        card.style.cssText = `--rx:${(0.5 - y) * 12}deg;--ry:${(x - 0.5) * 14}deg;--mx:${x * 100}%;--my:${y * 100}%`;
+      };
+      card.onpointerleave = () => card.style.cssText = '';
+    }
+    $('grid').append(slot);
+    seen.observe(slot);
+  });
+}
+
+async function open_(r) {
+  const demo = /^https?:\/\//.test(r.homepage || '') ? r.homepage : '';
+  const link = (href, text, cls = '') => `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
+  $('body').innerHTML = `<h2>${esc(r.full_name)}</h2><p>${esc(r.description)}</p>
+    <div class="actions" id="actions">
+      ${demo ? link(demo, 'Open app', 'primary') : ''}
+      ${link(r.html_url + '/archive/HEAD.zip', 'Download ZIP')}
+      ${link('https://github.dev/' + r.full_name, 'View code')}
+      ${link(r.html_url, 'GitHub')}
+    </div>
+    <pre>git clone ${esc(r.clone_url)}</pre>
+    ${demo ? `<h3>Live preview</h3><iframe src="${esc(demo)}" title="Live preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>` : ''}
+    <h3>About (README)</h3><div id="readme">Loading...</div>`;
+  $('detail').showModal();
+  const box = $('readme'), actions = $('actions');
+
+  gh(`repos/${r.full_name}/releases/latest`).then(rel => {
+    actions.insertAdjacentHTML('beforeend', link(rel.html_url, 'Latest release: ' + esc(rel.tag_name), 'primary'));
+  }).catch(() => {});
+
+  try {
+    box.innerHTML = await gh(`repos/${r.full_name}/readme`, true); // HTML is sanitized by GitHub
+    const fix = (sel, attr, base) => box.querySelectorAll(sel).forEach(el => {
+      const v = el.getAttribute(attr);
+      if (v && !v.startsWith('#')) el.setAttribute(attr, new URL(v, base).href);
+    });
+    fix('img', 'src', `https://raw.githubusercontent.com/${r.full_name}/HEAD/`);
+    fix('a', 'href', `https://github.com/${r.full_name}/blob/HEAD/`);
+    box.querySelectorAll('a:not([href^="#"])').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  } catch {
+    box.textContent = 'No README available.';
+  }
+}
+
+$('search').oninput = render;
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('detail').onclose = () => $('body').innerHTML = '';
+
+const ready = load();
+</script>
+<script type="module" src="community.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// 3D hero: crystal core with orbit rings. Page works without it.
+try {
+  const cv = document.getElementById('scene');
+  const gl = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  gl.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 100), world = new THREE.Group();
+  cam.position.z = 11; scene.add(world);
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 0), new THREE.MeshStandardMaterial({color: 0x8a7656, metalness: .75, roughness: .3, flatShading: true}));
+  const shell = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.35, 1)), new THREE.LineBasicMaterial({color: 0xe8b866, transparent: true, opacity: .35}));
+  world.add(core, shell);
+  const rings = [[3.1, 1.2, .3], [3.7, 1.9, -.5], [4.3, 1.45, .8]].map(([r, x, y]) => {
+    const g = new THREE.Group(); g.rotation.set(x, y, 0);
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(r, .012, 8, 160), new THREE.MeshBasicMaterial({color: 0xe8b866, transparent: true, opacity: .45})));
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(.13, 24, 24), new THREE.MeshBasicMaterial({color: 0xffe2ad}));
+    g.add(dot); world.add(g); return {dot, r};
+  });
+  const pts = new Float32Array(900 * 3).map(() => (Math.random() - .5) * 26);
+  const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pts, 3)), new THREE.PointsMaterial({color: 0xbfae90, size: .03, transparent: true, opacity: .7}));
+  scene.add(dust, new THREE.AmbientLight(0xffffff, .5));
+  const key = new THREE.PointLight(0xffc978, 2.2); key.position.set(6, 4, 6);
+  const rim = new THREE.PointLight(0x5f8cff, 1.6); rim.position.set(-7, -3, 2);
+  scene.add(key, rim);
+  let mx = 0, my = 0, visible = true;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  const size = () => {
+    const w = cv.clientWidth, h = cv.clientHeight, wide = w > 700;
+    gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    world.position.set(wide ? 2.8 : 0, wide ? 0 : .9, 0); world.scale.setScalar(wide ? 1 : .46);
+    draw(0);
+  };
+  function draw(ms) {
+    const t = ms / 1000;
+    core.rotation.set(t * .15, t * .22, 0); shell.rotation.set(-t * .08, -t * .12, 0); dust.rotation.y = t * .015;
+    rings.forEach((o, i) => { const a = t * (.5 - i * .1) + i * 2; o.dot.position.set(Math.cos(a) * o.r, Math.sin(a) * o.r, 0); });
+    world.rotation.y += (mx * .6 - world.rotation.y) * .05; world.rotation.x += (my * .4 - world.rotation.x) * .05;
+    gl.render(scene, cam);
+  }
+  addEventListener('resize', size); size();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(e => visible = e[0].isIntersecting).observe(cv);
+    (function loop(ms) { if (visible) draw(ms || 0); requestAnimationFrame(loop); })();
+  }
+} catch (e) { console.warn('3D off:', e); }
+</script>
+</body>
+</html>

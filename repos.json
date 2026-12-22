@@ -1,0 +1,8 @@
+{
+  "title": "Repo Hub",
+  "tagline": "A curated collection of useful open-source projects.",
+  "repos": [
+    "octocat/Hello-World",
+    "twbs/bootstrap"
+  ]
+}

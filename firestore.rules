@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /repos/{id} {
+      function verified() {
+        return request.auth != null && request.auth.token.email_verified == true;
+      }
+      // Admin email (same as firebase-config.js)
+      function admin() {
+        return verified() && request.auth.token.email == 'darksky.guild2011@gmail.com';
+      }
+      function mine() {
+        return request.auth != null && resource.data.uid == request.auth.uid;
+      }
+
+      allow read: if resource.data.approved == true || mine() || admin();
+      allow create: if verified()
+        && request.resource.data.keys().hasOnly(['repo', 'uid', 'approved', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.approved == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.repo.matches('^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$')
+        && id == request.resource.data.repo.lower().replace('/', '~');
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approved']);
+      allow delete: if admin() || mine();
+    }
+  }
+}
