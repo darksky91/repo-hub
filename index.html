@@ -247,14 +247,15 @@ try {
   gl.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 100), world = new THREE.Group();
   cam.position.z = 11; scene.add(world);
+  const spin = new THREE.Group(); world.add(spin);
   const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 0), new THREE.MeshStandardMaterial({color: 0x2b1d6b, metalness: .75, roughness: .3, flatShading: true}));
   const shell = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.35, 1)), new THREE.LineBasicMaterial({color: 0x00e5ff, transparent: true, opacity: .6}));
-  world.add(core, shell);
+  spin.add(core, shell);
   const rings = [[3.1, 1.2, .3], [3.7, 1.9, -.5], [4.3, 1.45, .8]].map(([r, x, y]) => {
     const g = new THREE.Group(); g.rotation.set(x, y, 0);
     g.add(new THREE.Mesh(new THREE.TorusGeometry(r, .012, 8, 160), new THREE.MeshBasicMaterial({color: 0xff2bd6, transparent: true, opacity: .8})));
     const dot = new THREE.Mesh(new THREE.SphereGeometry(.13, 24, 24), new THREE.MeshBasicMaterial({color: 0x9ff6ff}));
-    g.add(dot); world.add(g); return {dot, r};
+    g.add(dot); spin.add(g); return {dot, r};
   });
   const pts = new Float32Array(900 * 3).map(() => (Math.random() - .5) * 26);
   const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pts, 3)), new THREE.PointsMaterial({color: 0x8ad8ff, size: .03, transparent: true, opacity: .7}));
@@ -277,11 +278,12 @@ try {
     const t = ms / 1000;
     core.rotation.set(t * .15, t * .22, 0); shell.rotation.set(-t * .08, -t * .12, 0); dust.rotation.y = t * .015; grid.position.z = (t * .8) % 1.5;
     rings.forEach((o, i) => { const a = t * (.5 - i * .1) + i * 2; o.dot.position.set(Math.cos(a) * o.r, Math.sin(a) * o.r, 0); });
+    spin.rotation.y = t * .35; // one full turn in about 18s
     world.rotation.y += (mx * .6 - world.rotation.y) * .05; world.rotation.x += (my * .4 - world.rotation.x) * .05;
     gl.render(scene, cam);
   }
   addEventListener('resize', size); size();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  {
     new IntersectionObserver(e => visible = e[0].isIntersecting).observe(cv);
     (function loop(ms) { if (visible) draw(ms || 0); requestAnimationFrame(loop); })();
   }
