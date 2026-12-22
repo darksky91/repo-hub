@@ -90,6 +90,11 @@ button:not(.card):hover::after,.btn:hover::after{translate:110% 0}
 button:not(.card):hover,.btn:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--accent),inset 6px 0 0 var(--pink),inset 0 0 18px #00e5ff55}
 button:not(.card):active,.btn:active{transform:translateY(1px) scale(.97)}
 button:not(.card):focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+/* card hover: soft fade with lime light */
+.card{transition:opacity .35s ease-out,box-shadow .35s,border-color .35s,transform .2s ease-out}
+.card::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),#39ff8855,transparent 55%);transition:opacity .35s}
+.card:hover,.card:focus-visible{opacity:.72;border-color:#39ff88;box-shadow:0 0 30px #39ff8866,0 24px 60px -24px #39ff88}
+.card:hover .meta,.card:focus-visible .meta{color:#39ff88}
 </style>
 </head>
 <body>
