@@ -82,6 +82,14 @@ pre,textarea{background:#05030f}
 #stats dd{color:var(--accent);text-shadow:0 0 14px #00e5ff88}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px)}
 @media (max-width:700px){.hero::after{background:linear-gradient(0deg,var(--bg) 18%,#05030f99 55%,transparent)}}
+/* angled HUD buttons */
+button:not(.card),.btn{--cut:12px;position:relative;overflow:hidden;justify-content:center;border:0;border-radius:0;padding:11px 24px;font-family:Orbitron,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:linear-gradient(#00e5ff1f,#00e5ff0a);box-shadow:inset 0 0 0 1px #00e5ff99,inset 4px 0 0 var(--pink);clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+button.primary:not(.card),.btn.primary{color:var(--ink);background:linear-gradient(100deg,var(--accent),var(--pink));box-shadow:none}
+button:not(.card)::after,.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff66 50%,transparent 65%);translate:-110% 0;transition:translate .45s ease-out;pointer-events:none}
+button:not(.card):hover::after,.btn:hover::after{translate:110% 0}
+button:not(.card):hover,.btn:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--accent),inset 6px 0 0 var(--pink),inset 0 0 18px #00e5ff55}
+button:not(.card):active,.btn:active{transform:translateY(1px) scale(.97)}
+button:not(.card):focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 </style>
 </head>
 <body>
