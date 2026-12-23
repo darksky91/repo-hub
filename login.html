@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.googleapis.com; frame-src https://repo-hub-4b234.firebaseapp.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in · Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body data-page="login">
 <nav class="wrap"><a class="brand" href="./">Repo Hub</a><a href="./">Back to projects</a></nav>
@@ -24,6 +26,6 @@
   <p id="msg" role="status"></p>
   <p>New here? <a href="signup.html">Create an account</a></p>
 </main>
-<script type="module" src="auth.js"></script>
+<script type="module" src="auth.js?v=2"></script>
 </body>
 </html>

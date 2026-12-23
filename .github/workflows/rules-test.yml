@@ -1,0 +1,25 @@
+name: Database rules tests
+on:
+  push:
+    paths: [firestore.rules, tests/**, .github/workflows/rules-test.yml]
+  pull_request:
+    paths: [firestore.rules, tests/**]
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm install --no-save --ignore-scripts firebase@13.5.1 @firebase/rules-unit-testing@5.0.2
+      - run: echo '{"firestore":{"rules":"firestore.rules"},"emulators":{"firestore":{"port":8080}}}' > firebase.json
+      - run: npx --yes firebase-tools@16.0.1 emulators:exec --only firestore --project demo-repo-hub "node --test tests/rules.test.mjs"

@@ -12,6 +12,9 @@ service cloud.firestore {
       function mine() {
         return request.auth != null && resource.data.uid == request.auth.uid;
       }
+      function limit() {
+        return /databases/$(database)/documents/limits/$(request.auth.uid);
+      }
 
       allow read: if resource.data.approved == true || mine() || admin();
       allow create: if verified()
@@ -19,11 +22,32 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.approved == false
         && request.resource.data.createdAt == request.time
+        && request.resource.data.repo.size() <= 140
         && request.resource.data.repo.matches('^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$')
-        && id == request.resource.data.repo.lower().replace('/', '~');
+        && id == request.resource.data.repo.lower().replace('/', '~')
+        // Everyone except the admin: one submission per minute (see /limits)
+        && (admin() || (getAfter(limit()).data.last == id && getAfter(limit()).data.at == request.time));
       allow update: if admin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approved']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approved'])
+        && request.resource.data.approved is bool;
       allow delete: if admin();
+    }
+
+    // When each user last submitted. Users cannot read or delete it.
+    match /limits/{uid} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true;
+      }
+      function valid() {
+        return request.resource.data.keys().hasOnly(['last', 'at'])
+          && request.resource.data.last is string
+          && request.resource.data.last.size() <= 140
+          && request.resource.data.at == request.time;
+      }
+      allow create: if owner() && valid();
+      allow update: if owner() && valid()
+        && (request.auth.token.email == 'darksky.guild2011@gmail.com'
+          || request.time > resource.data.at + duration.value(60, 's'));
     }
   }
 }

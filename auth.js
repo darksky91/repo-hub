@@ -1,6 +1,12 @@
 // Sign in and create account pages
 import {firebaseConfig} from './firebase-config.js';
 
+// Stop other sites from showing this page inside a frame (clickjacking)
+if (window.top !== window.self) {
+  document.documentElement.textContent = 'Open Repo Hub in its own tab.';
+  throw new Error('framed');
+}
+
 const $ = id => document.getElementById(id);
 const say = text => $('msg').textContent = text;
 const CDN = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
@@ -14,7 +20,7 @@ async function start() {
   const errors = {
     'auth/invalid-credential': 'That email and password do not match.',
     'auth/email-already-in-use': 'You already have an account with this email. Try signing in.',
-    'auth/weak-password': 'Please use at least 6 characters for your password.',
+    'auth/weak-password': 'Please use at least 8 characters for your password.',
     'auth/invalid-email': 'That email address does not look right.',
     'auth/popup-closed-by-user': 'Google sign-in was closed before it finished.',
     'auth/unauthorized-domain': 'This website is not yet allowed in Firebase settings.',

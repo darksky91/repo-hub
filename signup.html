@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.googleapis.com; frame-src https://repo-hub-4b234.firebaseapp.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create account · Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body data-page="signup">
 <nav class="wrap"><a class="brand" href="./">Repo Hub</a><a href="./">Back to projects</a></nav>
@@ -18,14 +20,14 @@
   <form id="form">
     <label for="name">Your name</label><input id="name" autocomplete="name" required maxlength="60">
     <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
-    <label for="password">Password</label><input id="password" data-pass type="password" autocomplete="new-password" minlength="6" required>
-    <label for="confirm">Type the password again</label><input id="confirm" data-pass type="password" autocomplete="new-password" minlength="6" required>
+    <label for="password">Password</label><input id="password" data-pass type="password" autocomplete="new-password" minlength="8" required>
+    <label for="confirm">Type the password again</label><input id="confirm" data-pass type="password" autocomplete="new-password" minlength="8" required>
     <div class="under"><label><input type="checkbox" id="show"> Show password</label></div>
     <button class="primary wide">Create account</button>
   </form>
   <p id="msg" role="status"></p>
   <p>Already have an account? <a href="login.html">Sign in</a></p>
 </main>
-<script type="module" src="auth.js"></script>
+<script type="module" src="auth.js?v=2"></script>
 </body>
 </html>
