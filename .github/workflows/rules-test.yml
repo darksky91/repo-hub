@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
       - run: npm install --no-save --ignore-scripts firebase@12 @firebase/rules-unit-testing@5.0.2
       - run: echo '{"firestore":{"rules":"firestore.rules"},"emulators":{"firestore":{"port":8080}}}' > firebase.json
       - run: npx --yes firebase-tools@16.0.1 emulators:exec --only firestore --project demo-repo-hub "node --test tests/rules.test.mjs"
