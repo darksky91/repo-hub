@@ -23,7 +23,7 @@ service cloud.firestore {
         && id == request.resource.data.repo.lower().replace('/', '~');
       allow update: if admin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approved']);
-      allow delete: if admin() || mine();
+      allow delete: if admin();
     }
   }
 }

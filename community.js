@@ -11,6 +11,7 @@ async function start() {
   const [{initializeApp}, A, F] = await Promise.all(['app', 'auth', 'firestore'].map(m => import(CDN + m + '.js')));
   const app = initializeApp(firebaseConfig), auth = A.getAuth(app), db = F.getFirestore(app), col = F.collection(db, 'repos');
   let user = null;
+  const isAdmin = () => !!user && user.emailVerified && user.email === adminEmail;
 
   const fail = e => say(e.code === 'permission-denied' ? 'Not allowed. The repository may already be submitted.' : 'Something went wrong: ' + (e.code || e.message));
   const run = fn => async ev => { ev?.preventDefault(); say(''); try { await fn(); } catch (e) { fail(e); } };
@@ -57,7 +58,7 @@ async function start() {
       const button = (text, fn) => Object.assign(document.createElement('button'), {textContent: text, type: 'button', onclick: run(async () => { await fn(); await lists(); })});
       row.append(link, Object.assign(document.createElement('span'), {className: 'muted', textContent: approved ? 'Live' : 'Pending'}));
       if (admin) row.append(button('Approve', () => F.updateDoc(d.ref, {approved: true})));
-      row.append(button('Remove', () => F.deleteDoc(d.ref)));
+      if (isAdmin()) row.append(button('Remove', () => F.deleteDoc(d.ref)));
       $(target).append(row);
     });
   }
@@ -65,9 +66,8 @@ async function start() {
   async function lists() {
     const find = (...w) => F.getDocs(F.query(col, F.where(...w))).then(s => s.docs);
     rows('mine', await find('uid', '==', user.uid));
-    const isAdmin = user.emailVerified && user.email === adminEmail;
-    $('adminBox').hidden = !isAdmin;
-    if (isAdmin) {
+    $('adminBox').hidden = !isAdmin();
+    if (isAdmin()) {
       rows('pending', await find('approved', '==', false), true);
       rows('live', await find('approved', '==', true));
     }
