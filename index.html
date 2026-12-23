@@ -5,107 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fff;--soft:#f6f6f8;--text:#111217;--muted:#5d606b;--line:#e6e6ec;--accent:#2b45d4;--ease:cubic-bezier(.2,.7,.2,1)}
-*{box-sizing:border-box}
-html{color-scheme:light;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:500 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12}
-.wrap{max-width:1180px;margin:auto;padding:0 20px}
-input,button:not(.card),.btn{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:9px 22px;background:#fff;color:var(--text)}
-button:not(.card),.btn{font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease-out,border-color .2s,background .2s}
-button:not(.card):hover,.btn:hover{transform:translateY(-2px);border-color:var(--text)}
-button:not(.card):active,.btn:active{transform:scale(.97)}
-button.primary:not(.card),.btn.primary{background:var(--text);border-color:var(--text);color:#fff}
-button.primary:not(.card):hover,.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.hero{position:relative;min-height:88svh;display:flex;flex-direction:column;isolation:isolate;background:linear-gradient(180deg,var(--soft),#fff)}
-#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fffffff2 20%,#ffffffa6 45%,transparent 65%)}
-.wrap.intro,nav.wrap,header .wrap{width:100%}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
-nav.wrap{margin-block:0;padding-top:20px}
-.brand{font:800 18px Sora,system-ui}
-.navbtns{display:flex;gap:8px}
-.intro{margin:auto;padding-block:56px}
-h1{font-size:clamp(44px,8vw,92px);font-weight:800;letter-spacing:-.035em;margin:0 0 18px;max-width:11ch;overflow-wrap:anywhere}
-.intro p{color:var(--muted);font-size:18px;max-width:44ch;margin:0 0 30px}
-.intro>*{animation:up .7s var(--ease) both}.intro>:nth-child(2){animation-delay:.1s}.intro>:nth-child(3){animation-delay:.2s}
-@keyframes up{from{opacity:0;transform:translateY(24px)}}
-#projects{padding:56px 20px 100px}
-.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:28px}
-.bar h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;margin:0}
-#search{width:min(340px,100%);background:var(--soft)}
-input{cursor:text}
-#stats{display:flex;flex-wrap:wrap;margin:0 0 32px;border-block:1px solid var(--line)}
-#stats:empty{display:none}
-#stats div{flex:1;min-width:110px;padding:18px 0}
-#stats dt{color:var(--muted);font-size:14px}#stats dd{margin:0;font:600 30px Sora,system-ui;font-variant-numeric:tabular-nums}
-#grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
-.slot{perspective:900px;transition:opacity .6s,translate .6s var(--ease)}
-.js .slot:not(.in){opacity:0;translate:0 40px}
-.card{font:inherit;color:var(--text);cursor:pointer;width:100%;height:100%;min-height:230px;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:12px;padding:26px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 1px 2px #1112170a,0 18px 40px -28px #11121740;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .35s,border-color .35s,transform .2s ease-out}
-.card:hover,.card:focus-visible{opacity:.78;border-color:var(--accent)}
-.card h3{margin:0;font-size:21px;overflow-wrap:anywhere;transform:translateZ(30px)}
-.card p{margin:0;flex:1;color:var(--muted);transform:translateZ(16px)}
-.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--accent);transform:translateZ(22px)}
-.muted{color:var(--muted);font-size:14px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer.wrap{padding-block:28px 40px}footer a{color:var(--accent)}
-dialog{width:min(920px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--text);padding:24px;box-shadow:0 40px 80px -30px #11121759}
-dialog[open]{animation:pop .35s var(--ease)}
-@keyframes pop{from{opacity:0;transform:perspective(900px) rotateX(8deg) translateY(30px)}}
-dialog::backdrop{background:#11121766;backdrop-filter:blur(6px)}
-.wide{width:100%}label{display:block;margin:10px 0 4px;font-size:14px}[hidden]{display:none}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.row a{flex:1;color:var(--accent);overflow-wrap:anywhere}
-pre{background:var(--soft);padding:14px;border-radius:12px;overflow:auto}
-iframe{width:100%;height:440px;border:1px solid var(--line);border-radius:12px;background:#fff}
-#readme{overflow-wrap:anywhere}#readme img{max-width:100%}#readme a{color:var(--accent)}
-#readme table{display:block;overflow:auto;border-collapse:collapse}#readme td,#readme th{border:1px solid var(--line);padding:4px 8px}
-@media (max-width:700px){.hero::after{background:linear-gradient(0deg,#fff 20%,#ffffffa6 55%,transparent)}.intro{margin:auto auto 0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero" id="top">
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <nav class="wrap" style="width:100%"><span class="brand" id="brand">Repo Hub</span><span class="navbtns"><button id="authBtn">Sign in</button><button id="addBtn" class="primary">+ Add repo</button></span></nav>
-  <div class="wrap intro" style="width:100%">
-    <h1 id="title">Repo Hub</h1>
+<nav class="wrap" id="top"><a class="brand" id="brand" href="./">Repo Hub</a><span class="navbtns"><button id="authBtn">Sign in</button><button id="addBtn" class="primary">Add a repo</button></span></nav>
+<header class="wrap intro">
+  <div>
+    <h1>Good projects deserve to be <em>found.</em></h1>
     <p id="tagline"></p>
-    <a class="btn primary" href="#projects">Explore projects</a>
+    <a class="btn primary" href="#projects">Browse projects</a>
   </div>
+  <div class="stage" aria-hidden="true"><div class="cube"><span>build</span><span>share</span><span>fork</span><span>star</span><span></span><span></span></div></div>
 </header>
 <main class="wrap" id="projects">
-  <div class="bar"><h2>Projects</h2><input id="search" type="search" placeholder="Search projects" aria-label="Search projects"></div>
+  <div class="bar"><h2>On the shelf</h2><input id="search" type="search" placeholder="Search by name or language" aria-label="Search projects"></div>
   <dl id="stats"></dl>
   <div id="status" class="muted" role="status">Loading...</div>
   <div id="grid"></div>
 </main>
-<footer class="wrap"><span>Open-source projects, hosted on GitHub.</span><a href="#top">Back to top</a></footer>
+<footer class="wrap"><span>Every project here lives on GitHub.</span><a href="#top">Back to top</a></footer>
 
 <dialog id="detail">
-  <button data-close>✕ Close</button>
+  <button data-close>Close</button>
   <div id="body"></div>
 </dialog>
 
-<dialog id="auth">
-  <button data-close>✕ Close</button>
-  <h2>Sign in</h2>
-  <button id="google" class="primary wide">Continue with Google</button>
-  <p class="muted">or use your email</p>
-  <form id="emailForm">
-    <label for="email">Email</label><input id="email" type="email" autocomplete="email" required class="wide">
-    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required class="wide">
-    <div class="actions"><button class="primary">Sign in</button><button type="button" id="signup">Create account</button><button type="button" id="reset">Forgot password</button></div>
-  </form>
-  <p id="authMsg" role="status"></p>
-</dialog>
-
 <dialog id="add">
-  <button data-close>✕ Close</button>
+  <button data-close>Close</button>
   <h2>Add a repository</h2>
   <p class="muted">Signed in as <span id="who"></span></p>
   <form id="addForm"><label for="newRepo">GitHub URL or owner/repo</label><input id="newRepo" required class="wide"><div class="actions"><button class="primary">Submit for review</button><button type="button" id="signout">Sign out</button></div></form>
@@ -118,9 +45,6 @@ iframe{width:100%;height:440px;border:1px solid var(--line);border-radius:12px;b
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let config = {repos: []}, repos = [];
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.documentElement.classList.add('js');
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }));
 
 // GitHub allows 60 requests/hour without login, so cache for 1 hour
 async function gh(path, html) {
@@ -144,7 +68,7 @@ async function load() {
     $('status').textContent = 'Projects could not be loaded. Open this site through GitHub Pages or a local server, not by double-clicking the file.';
     return;
   }
-  $('brand').textContent = $('title').textContent = document.title = config.title || 'Repo Hub';
+  $('brand').textContent = document.title = config.title || 'Repo Hub';
   $('tagline').textContent = config.tagline || '';
   const results = await Promise.allSettled(config.repos.map(r => gh('repos/' + clean(r))));
   repos = results.filter(r => r.status === 'fulfilled').map(r => r.value);
@@ -169,15 +93,7 @@ function render() {
       <span class="meta"><span>${esc(r.language || 'Other')}</span><span>★ ${r.stargazers_count}</span></span></button>`;
     const card = slot.firstElementChild;
     card.onclick = () => open_(r);
-    if (!still && matchMedia('(hover:hover)').matches) {
-      card.onpointermove = e => {
-        const b = slot.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-        card.style.cssText = `--rx:${(0.5 - y) * 12}deg;--ry:${(x - 0.5) * 14}deg;--mx:${x * 100}%;--my:${y * 100}%`;
-      };
-      card.onpointerleave = () => card.style.cssText = '';
-    }
     $('grid').append(slot);
-    seen.observe(slot);
   });
 }
 
@@ -222,53 +138,5 @@ $('detail').onclose = () => $('body').innerHTML = '';
 const ready = load();
 </script>
 <script type="module" src="community.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-// 3D hero: crystal core with orbit rings. Page works without it.
-try {
-  const cv = document.getElementById('scene');
-  const gl = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
-  gl.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 100), world = new THREE.Group();
-  cam.position.z = 11; scene.add(world);
-  const spin = new THREE.Group(); world.add(spin);
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 0), new THREE.MeshStandardMaterial({color: 0xe9e7f2, metalness: .35, roughness: .25, flatShading: true}));
-  const shell = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.35, 1)), new THREE.LineBasicMaterial({color: 0x3b3f52, transparent: true, opacity: .35}));
-  spin.add(core, shell);
-  const rings = [[3.1, 1.2, .3], [3.7, 1.9, -.5], [4.3, 1.45, .8]].map(([r, x, y]) => {
-    const g = new THREE.Group(); g.rotation.set(x, y, 0);
-    g.add(new THREE.Mesh(new THREE.TorusGeometry(r, .012, 8, 160), new THREE.MeshBasicMaterial({color: 0x2b45d4, transparent: true, opacity: .5})));
-    const dot = new THREE.Mesh(new THREE.SphereGeometry(.13, 24, 24), new THREE.MeshBasicMaterial({color: 0x2b45d4}));
-    g.add(dot); spin.add(g); return {dot, r};
-  });
-  const pts = new Float32Array(900 * 3).map(() => (Math.random() - .5) * 26);
-  const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pts, 3)), new THREE.PointsMaterial({color: 0x8d90a3, size: .03, transparent: true, opacity: .7}));
-  scene.add(dust, new THREE.AmbientLight(0xffffff, .65));
-  const key = new THREE.PointLight(0xfff1dc, .7); key.position.set(6, 4, 6);
-  const rim = new THREE.PointLight(0x9fb0ff, .9); rim.position.set(-7, -3, 2);
-  scene.add(key, rim);
-  let mx = 0, my = 0, visible = true;
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-  const size = () => {
-    const w = cv.clientWidth, h = cv.clientHeight, wide = w > 700;
-    gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    world.position.set(wide ? 2.8 : 0, wide ? 0 : .9, 0); world.scale.setScalar(wide ? 1 : .46);
-    draw(0);
-  };
-  function draw(ms) {
-    const t = ms / 1000;
-    core.rotation.set(t * .15, t * .22, 0); shell.rotation.set(-t * .08, -t * .12, 0); dust.rotation.y = t * .015;
-    rings.forEach((o, i) => { const a = t * (.5 - i * .1) + i * 2; o.dot.position.set(Math.cos(a) * o.r, Math.sin(a) * o.r, 0); });
-    spin.rotation.y = t * .35; // one full turn in about 18s
-    world.rotation.y += (mx * .6 - world.rotation.y) * .05; world.rotation.x += (my * .4 - world.rotation.x) * .05;
-    gl.render(scene, cam);
-  }
-  addEventListener('resize', size); size();
-  {
-    new IntersectionObserver(e => visible = e[0].isIntersecting).observe(cv);
-    (function loop(ms) { if (visible) draw(ms || 0); requestAnimationFrame(loop); })();
-  }
-} catch (e) { console.warn('3D off:', e); }
-</script>
 </body>
 </html>

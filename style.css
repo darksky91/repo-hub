@@ -1,0 +1,66 @@
+:root{--paper:#fbf9f4;--card:#fff;--ink:#1f1c17;--muted:#69635a;--line:#e3ddd1;--accent:#1f5c43;--mark:#f4d58a}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.015em}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:22px;width:100%}
+input,button:not(.card),.btn{font:inherit;min-height:46px;border:1.5px solid var(--ink);border-radius:8px;padding:9px 18px;background:var(--card);color:var(--ink)}
+input{border-color:#bdb5a5}
+button:not(.card),.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+button:not(.card):hover,.btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)}
+button:not(.card):active,.btn:active{transform:translateY(3px);box-shadow:none}
+button.primary:not(.card),.btn.primary{background:var(--accent);color:#fff}
+button.link{border:0!important;box-shadow:none!important;background:none!important;min-height:0;padding:0;color:var(--accent);text-decoration:underline;font-weight:500;transform:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{font:600 24px Newsreader,Georgia,serif;color:var(--ink);text-decoration:none}
+.navbtns{display:flex;gap:10px}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding-block:72px}
+.intro h1{font-size:clamp(40px,6.4vw,74px);margin:0 0 20px}
+.intro h1 em{background:linear-gradient(transparent 62%,var(--mark) 62% 90%,transparent 90%)}
+.intro p{color:var(--muted);font-size:19px;max-width:44ch;margin:0 0 28px}
+.stage{height:300px;display:grid;place-items:center;perspective:900px}
+.cube{width:170px;height:170px;position:relative;transform-style:preserve-3d;animation:spin 22s linear infinite}
+.cube span{position:absolute;inset:0;display:grid;place-items:center;border:1.5px solid var(--ink);background:var(--card);font:italic 600 34px Newsreader,Georgia,serif;transform:rotateY(var(--y,0deg)) rotateX(var(--x,0deg)) translateZ(85px);backface-visibility:hidden}
+.cube span:nth-child(2){--y:90deg;background:var(--mark)}.cube span:nth-child(3){--y:180deg}.cube span:nth-child(4){--y:-90deg;background:var(--accent);color:#fff}
+.cube span:nth-child(5){--x:90deg;background:#f0ebe0}.cube span:nth-child(6){--x:-90deg;background:#f0ebe0}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+#projects{padding-block:32px 90px;border-top:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.bar h2{font-size:38px;margin:0}
+#search{width:min(320px,100%)}
+#stats{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 28px;color:var(--muted);font-size:15px}
+#stats div{display:flex;flex-direction:row-reverse;gap:6px}#stats dd{margin:0;color:var(--ink);font-weight:600}
+#grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr))}
+.card{font:inherit;color:var(--ink);cursor:pointer;width:100%;height:100%;min-height:200px;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:10px;padding:22px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;transition:opacity .3s,border-color .3s,transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{opacity:.82;border-color:var(--ink);transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--mark)}
+.card h3{margin:0;font-size:25px;overflow-wrap:anywhere}
+.card p{margin:0;flex:1;color:var(--muted)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-top:1px dashed var(--line);padding-top:10px}
+.muted{color:var(--muted);font-size:15px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+dialog{width:min(900px,94vw);max-height:90vh;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);padding:24px}
+dialog::backdrop{background:#1f1c1788}
+.wide{width:100%}
+label{display:block;margin:16px 0 6px;font-size:15px;font-weight:600}
+[hidden]{display:none!important}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.row a{flex:1;overflow-wrap:anywhere}
+pre{background:#f0ebe0;padding:14px;border-radius:8px;overflow:auto}
+iframe{width:100%;height:440px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#readme{overflow-wrap:anywhere}#readme img{max-width:100%}
+#readme table{display:block;overflow:auto;border-collapse:collapse}#readme td,#readme th{border:1px solid var(--line);padding:4px 8px}
+.auth{max-width:420px;margin:0 auto;padding:44px 22px 70px}
+.auth h1{font-size:42px;margin:0 0 8px}
+.auth .sub{color:var(--muted);margin:0 0 28px}
+.auth input{width:100%}
+.auth .wide{margin-top:4px}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;margin:26px 0 4px}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.under{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 20px;font-size:15px}
+.under label{display:flex;gap:8px;align-items:center;margin:0;font-weight:400}
+.under input{width:auto;min-height:0}
+#msg{min-height:1.6em;font-weight:600}
+@media (max-width:760px){.intro{grid-template-columns:1fr;padding-block:44px}.stage{height:230px;order:-1}.cube{scale:.8}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cube{animation-duration:60s}button,.card{transition:none!important}}

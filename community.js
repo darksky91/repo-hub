@@ -2,59 +2,43 @@
 import {firebaseConfig, adminEmail} from './firebase-config.js';
 
 const $ = id => document.getElementById(id);
-const say = text => $('authMsg').textContent = $('addMsg').textContent = text;
+const say = text => $('addMsg').textContent = text;
 const CDN = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 
 async function start() {
-  if (!firebaseConfig.apiKey) {
-    $('authBtn').onclick = $('addBtn').onclick = () => { $('auth').showModal(); say('Sign-in is not set up yet. Add your Firebase details to firebase-config.js.'); };
-    return;
-  }
+  $('authBtn').onclick = $('addBtn').onclick = () => location.assign('login.html');
+  if (!firebaseConfig.apiKey) return;
   const [{initializeApp}, A, F] = await Promise.all(['app', 'auth', 'firestore'].map(m => import(CDN + m + '.js')));
   const app = initializeApp(firebaseConfig), auth = A.getAuth(app), db = F.getFirestore(app), col = F.collection(db, 'repos');
   let user = null;
 
-  const fail = e => say({
-    'auth/invalid-credential': 'Wrong email or password.',
-    'auth/email-already-in-use': 'An account with this email already exists. Sign in instead.',
-    'auth/weak-password': 'Password must be at least 6 characters.',
-    'auth/invalid-email': 'Enter a valid email address.',
-    'auth/popup-closed-by-user': 'Sign-in was cancelled.',
-    'permission-denied': 'Not allowed. The repository may already be submitted.'
-  }[e.code] || 'Something went wrong: ' + (e.code || e.message));
+  const fail = e => say(e.code === 'permission-denied' ? 'Not allowed. The repository may already be submitted.' : 'Something went wrong: ' + (e.code || e.message));
   const run = fn => async ev => { ev?.preventDefault(); say(''); try { await fn(); } catch (e) { fail(e); } };
-  const creds = () => [$('email').value.trim(), $('password').value];
 
-  $('google').onclick = run(() => A.signInWithPopup(auth, new A.GoogleAuthProvider()));
-  $('emailForm').onsubmit = run(() => A.signInWithEmailAndPassword(auth, ...creds()));
-  $('signup').onclick = run(async () => {
-    const {user} = await A.createUserWithEmailAndPassword(auth, ...creds());
-    await A.sendEmailVerification(user);
-    say('Verification email sent. Verify it, then reload this page.');
-  });
-  $('reset').onclick = run(async () => { await A.sendPasswordResetEmail(auth, creds()[0]); say('If that account exists, a reset link has been sent.'); });
   $('signout').onclick = run(async () => { await A.signOut(auth); $('add').close(); });
 
   $('authBtn').onclick = $('addBtn').onclick = () => {
     say('');
-    if (!user) return $('auth').showModal();
+    if (!user) return location.assign('login.html');
     $('add').showModal();
     run(lists)();
   };
 
-  A.onAuthStateChanged(auth, u => {
+  A.onAuthStateChanged(auth, async u => {
     user = u;
-    $('authBtn').textContent = u ? 'Account' : 'Sign in';
+    $('authBtn').textContent = u ? 'My account' : 'Sign in';
     if (!u) return;
     $('who').textContent = u.email;
-    if (u.emailVerified) $('auth').close();
-    else say('Please verify your email before submitting. Check your inbox.');
+    // pick up an email that was verified after sign-up
+    if (!u.emailVerified) {
+      try { await u.reload(); if (u.emailVerified) await u.getIdToken(true); } catch (e) { console.warn(e); }
+    }
   });
 
   $('addForm').onsubmit = run(async () => {
     const name = clean($('newRepo').value);
     if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(name)) return say('Use the format owner/repo.');
-    if (!user.emailVerified) return say('Verify your email first, then reload this page.');
+    if (!user.emailVerified) return say('Please open the verification link in your email first, then reload this page.');
     let repo;
     try { repo = await gh('repos/' + name); } catch { return say('Public repository not found on GitHub.'); }
     await F.setDoc(F.doc(col, repo.full_name.toLowerCase().replace('/', '~')),
