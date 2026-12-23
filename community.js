@@ -13,7 +13,7 @@ async function start() {
   let user = null;
   const isAdmin = () => !!user && user.emailVerified && user.email === adminEmail;
 
-  const fail = e => say(e.code === 'permission-denied' ? 'Not allowed. The repository may already be submitted.' : 'Something went wrong: ' + (e.code || e.message));
+  const fail = e => say(e.code === 'permission-denied' ? 'Not allowed. It may already be submitted, or you added one less than a minute ago.' : 'Something went wrong: ' + (e.code || e.message));
   const run = fn => async ev => { ev?.preventDefault(); say(''); try { await fn(); } catch (e) { fail(e); } };
 
   $('signout').onclick = run(async () => { await A.signOut(auth); $('add').close(); });
@@ -42,8 +42,11 @@ async function start() {
     if (!user.emailVerified) return say('Please open the verification link in your email first, then reload this page.');
     let repo;
     try { repo = await gh('repos/' + name); } catch { return say('Public repository not found on GitHub.'); }
-    await F.setDoc(F.doc(col, repo.full_name.toLowerCase().replace('/', '~')),
-      {repo: repo.full_name, uid: user.uid, approved: false, createdAt: F.serverTimestamp()});
+    // The limits record lets the database rules allow one submission per minute
+    const id = repo.full_name.toLowerCase().replace('/', '~'), batch = F.writeBatch(db);
+    batch.set(F.doc(col, id), {repo: repo.full_name, uid: user.uid, approved: false, createdAt: F.serverTimestamp()});
+    batch.set(F.doc(db, 'limits', user.uid), {last: id, at: F.serverTimestamp()});
+    await batch.commit();
     $('newRepo').value = '';
     say('Submitted. It will appear once approved.');
     await lists();
