@@ -45,6 +45,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 dialog{width:min(900px,94vw);max-height:90vh;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);padding:24px}
 dialog::backdrop{background:#1f1c1788}
 .wide{width:100%}
+#confirm{width:min(440px,92vw)}#confirm h2{margin:0 0 8px;font-size:30px}#confirm p{overflow-wrap:anywhere}#confirm .actions{justify-content:flex-end;margin-bottom:0}
+button.danger:not(.card){background:#a3341f;color:#fff}
 label{display:block;margin:16px 0 6px;font-size:15px;font-weight:600}
 [hidden]{display:none!important}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}

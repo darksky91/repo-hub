@@ -49,6 +49,15 @@ async function start() {
     await lists();
   });
 
+  // Resolves true only if the admin presses "Yes, remove" (Cancel and Esc keep the repo)
+  const confirmRemove = repo => new Promise(done => {
+    const box = $('confirm');
+    $('confirmName').textContent = repo;
+    box.returnValue = '';
+    box.onclose = () => done(box.returnValue === 'remove');
+    box.showModal();
+  });
+
   function rows(target, docs, admin) {
     $(target).innerHTML = docs.length ? '' : '<p class="muted">Nothing here yet.</p>';
     docs.forEach(d => {
@@ -58,7 +67,7 @@ async function start() {
       const button = (text, fn) => Object.assign(document.createElement('button'), {textContent: text, type: 'button', onclick: run(async () => { await fn(); await lists(); })});
       row.append(link, Object.assign(document.createElement('span'), {className: 'muted', textContent: approved ? 'Live' : 'Pending'}));
       if (admin) row.append(button('Approve', () => F.updateDoc(d.ref, {approved: true})));
-      if (isAdmin()) row.append(button('Remove', () => F.deleteDoc(d.ref)));
+      if (isAdmin()) row.append(button('Remove', async () => { if (await confirmRemove(repo)) await F.deleteDoc(d.ref); }));
       $(target).append(row);
     });
   }
