@@ -5,103 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05030f;--card:#0d0a1f;--text:#eaf6ff;--muted:#9aa3c7;--line:#00e5ff40;--accent:#00e5ff;--ink:#021018;--pink:#ff2bd6}
+:root{--bg:#fff;--soft:#f6f6f8;--text:#111217;--muted:#5d606b;--line:#e6e6ec;--accent:#2b45d4;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
-html{color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--text);font:500 18px/1.55 Rajdhani,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:Orbitron,system-ui,sans-serif;line-height:1.15}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:500 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12}
 .wrap{max-width:1180px;margin:auto;padding:0 20px}
-input,button,.btn{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:9px 20px;background:#ffffff0a;color:var(--text);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;transition:transform .2s ease-out,border-color .2s,background .2s}
-button:hover,.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+input,button:not(.card),.btn{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:9px 22px;background:#fff;color:var(--text)}
+button:not(.card),.btn{font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease-out,border-color .2s,background .2s}
+button:not(.card):hover,.btn:hover{transform:translateY(-2px);border-color:var(--text)}
+button:not(.card):active,.btn:active{transform:scale(.97)}
+button.primary:not(.card),.btn.primary{background:var(--text);border-color:var(--text);color:#fff}
+button.primary:not(.card):hover,.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.primary{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}
-.hero{position:relative;min-height:88svh;display:flex;flex-direction:column;isolation:isolate}
+.hero{position:relative;min-height:88svh;display:flex;flex-direction:column;isolation:isolate;background:linear-gradient(180deg,var(--soft),#fff)}
 #scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 8%,#08090c99 45%,transparent 70%),linear-gradient(0deg,var(--bg),transparent 25%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fffffff2 20%,#ffffffa6 45%,transparent 65%)}
+.wrap.intro,nav.wrap,header .wrap{width:100%}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
 nav.wrap{margin-block:0;padding-top:20px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px}
-.brand{font:600 18px Orbitron,system-ui}
-.intro{margin:auto auto;padding-block:56px}
-h1{font-size:clamp(42px,8vw,92px);letter-spacing:-.035em;margin:0 0 18px;max-width:11ch;overflow-wrap:anywhere}
-.intro p{color:var(--muted);font-size:18px;max-width:46ch;margin:0 0 28px}
-.intro>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.intro>:nth-child(2){animation-delay:.1s}.intro>:nth-child(3){animation-delay:.2s}
+.brand{font:800 18px Sora,system-ui}
+.navbtns{display:flex;gap:8px}
+.intro{margin:auto;padding-block:56px}
+h1{font-size:clamp(44px,8vw,92px);font-weight:800;letter-spacing:-.035em;margin:0 0 18px;max-width:11ch;overflow-wrap:anywhere}
+.intro p{color:var(--muted);font-size:18px;max-width:44ch;margin:0 0 30px}
+.intro>*{animation:up .7s var(--ease) both}.intro>:nth-child(2){animation-delay:.1s}.intro>:nth-child(3){animation-delay:.2s}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
-#projects{padding:40px 20px 100px}
+#projects{padding:56px 20px 100px}
 .bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:28px}
-.bar h2{font-size:clamp(28px,4vw,42px);margin:0}
-#search{width:min(340px,100%);cursor:text}
+.bar h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;margin:0}
+#search{width:min(340px,100%);background:var(--soft)}
+input{cursor:text}
+#stats{display:flex;flex-wrap:wrap;margin:0 0 32px;border-block:1px solid var(--line)}
+#stats:empty{display:none}
+#stats div{flex:1;min-width:110px;padding:18px 0}
+#stats dt{color:var(--muted);font-size:14px}#stats dd{margin:0;font:600 30px Sora,system-ui;font-variant-numeric:tabular-nums}
 #grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
-.slot{perspective:900px;transition:opacity .6s,translate .6s cubic-bezier(.2,.7,.2,1)}
+.slot{perspective:900px;transition:opacity .6s,translate .6s var(--ease)}
 .js .slot:not(.in){opacity:0;translate:0 40px}
-.card{width:100%;height:100%;min-height:240px;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:12px;padding:26px;border-radius:22px;background:linear-gradient(160deg,#1a1d26,#0e1015);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 30px 50px -30px #000,inset 0 1px 0 #ffffff14;position:relative}
-.card:hover{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),#e8b86626,transparent 45%);opacity:0;transition:opacity .25s}
-.card:hover::before{opacity:1}
-.card h3{margin:0;font-size:23px;overflow-wrap:anywhere;transform:translateZ(40px)}
-.card p{margin:0;flex:1;color:var(--muted);transform:translateZ(20px)}
-.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--accent);transform:translateZ(30px)}
+.card{font:inherit;color:var(--text);cursor:pointer;width:100%;height:100%;min-height:230px;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:12px;padding:26px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 1px 2px #1112170a,0 18px 40px -28px #11121740;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .35s,border-color .35s,transform .2s ease-out}
+.card:hover,.card:focus-visible{opacity:.78;border-color:var(--accent)}
+.card h3{margin:0;font-size:21px;overflow-wrap:anywhere;transform:translateZ(30px)}
+.card p{margin:0;flex:1;color:var(--muted);transform:translateZ(16px)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--accent);transform:translateZ(22px)}
 .muted{color:var(--muted);font-size:14px}
-dialog{width:min(920px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--text);padding:24px}
-dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer.wrap{padding-block:28px 40px}footer a{color:var(--accent)}
+dialog{width:min(920px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--text);padding:24px;box-shadow:0 40px 80px -30px #11121759}
+dialog[open]{animation:pop .35s var(--ease)}
 @keyframes pop{from{opacity:0;transform:perspective(900px) rotateX(8deg) translateY(30px)}}
-dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
+dialog::backdrop{background:#11121766;backdrop-filter:blur(6px)}
+.wide{width:100%}label{display:block;margin:10px 0 4px;font-size:14px}[hidden]{display:none}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-pre{background:#08090c;padding:14px;border-radius:12px;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.row a{flex:1;color:var(--accent);overflow-wrap:anywhere}
+pre{background:var(--soft);padding:14px;border-radius:12px;overflow:auto}
 iframe{width:100%;height:440px;border:1px solid var(--line);border-radius:12px;background:#fff}
 #readme{overflow-wrap:anywhere}#readme img{max-width:100%}#readme a{color:var(--accent)}
 #readme table{display:block;overflow:auto;border-collapse:collapse}#readme td,#readme th{border:1px solid var(--line);padding:4px 8px}
-.wide{width:100%;justify-content:center}input{cursor:text}label{display:block;margin:10px 0 4px;font-size:14px}
-.navbtns{display:flex;gap:8px}[hidden]{display:none}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.row a{flex:1;color:var(--accent);overflow-wrap:anywhere}
-@media (max-width:700px){.hero::after{background:linear-gradient(0deg,var(--bg) 15%,#08090c99 55%,transparent)}.intro{margin:auto 0 0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#stats{display:flex;flex-wrap:wrap;margin:0 0 32px;border-block:1px solid var(--line)}
-#stats div{flex:1;min-width:110px;padding:18px 0}
-#stats dt{color:var(--muted);font-size:14px}#stats dd{margin:0;font:600 30px Orbitron,system-ui;font-variant-numeric:tabular-nums}
-#stats:empty{display:none}
-footer.wrap{padding-block:28px 40px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer a{color:var(--accent)}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* neon theme */
-input,button,.btn{border-radius:4px;background:#00e5ff0d}
-button:hover,.btn:hover{box-shadow:0 0 18px #00e5ff66}
-.primary{background:linear-gradient(90deg,var(--accent),var(--pink));border-color:transparent}
-h1{font-size:clamp(36px,7vw,78px);letter-spacing:0;text-shadow:0 0 24px #00e5ffaa,3px 3px 0 #ff2bd699}
-.bar h2{text-shadow:0 0 16px #ff2bd6aa}
-.hero::after{background:linear-gradient(90deg,var(--bg) 6%,#05030f99 42%,transparent 70%),linear-gradient(0deg,var(--bg),transparent 18%)}
-.card{border-radius:6px;background:linear-gradient(160deg,#171036,#090716);box-shadow:0 0 0 1px #ff2bd626,0 24px 50px -28px #ff2bd6aa;border-top:2px solid var(--accent)}
-.card::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),#ff2bd633,transparent 45%)}
-.card:hover{box-shadow:0 0 28px #00e5ff55,0 24px 60px -24px #ff2bd6}
-.card h3{font-size:20px}
-dialog{border-radius:8px;box-shadow:0 0 40px #00e5ff33}
-pre,textarea{background:#05030f}
-#stats dd{color:var(--accent);text-shadow:0 0 14px #00e5ff88}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px)}
-@media (max-width:700px){.hero::after{background:linear-gradient(0deg,var(--bg) 18%,#05030f99 55%,transparent)}}
-/* angled HUD buttons */
-button:not(.card),.btn{--cut:12px;position:relative;overflow:hidden;justify-content:center;border:0;border-radius:0;padding:11px 24px;font-family:Orbitron,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:linear-gradient(#00e5ff1f,#00e5ff0a);box-shadow:inset 0 0 0 1px #00e5ff99,inset 4px 0 0 var(--pink);clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
-button.primary:not(.card),.btn.primary{color:var(--ink);background:linear-gradient(100deg,var(--accent),var(--pink));box-shadow:none}
-button:not(.card)::after,.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff66 50%,transparent 65%);translate:-110% 0;transition:translate .45s ease-out;pointer-events:none}
-button:not(.card):hover::after,.btn:hover::after{translate:110% 0}
-button:not(.card):hover,.btn:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--accent),inset 6px 0 0 var(--pink),inset 0 0 18px #00e5ff55}
-button:not(.card):active,.btn:active{transform:translateY(1px) scale(.97)}
-button:not(.card):focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:-5px}
-/* card hover: soft fade with lime light */
-.card{transition:opacity .35s ease-out,box-shadow .35s,border-color .35s,transform .2s ease-out}
-.card::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),#39ff8855,transparent 55%);transition:opacity .35s}
-.card:hover,.card:focus-visible{opacity:.72;border-color:#39ff88;box-shadow:0 0 30px #39ff8866,0 24px 60px -24px #39ff88}
-.card:hover .meta,.card:focus-visible .meta{color:#39ff88}
-/* no glow */
-h1,.bar h2,#stats dd{text-shadow:none}
-.card,.card:hover,.card:focus-visible,button:hover,.btn:hover,dialog{box-shadow:none}
-.card::before{display:none}
-button:not(.card):hover,.btn:hover{box-shadow:inset 0 0 0 1px var(--accent),inset 6px 0 0 var(--pink)}
-button.primary:not(.card):hover,.btn.primary:hover{box-shadow:none}
-button:not(.card)::after,.btn::after{display:none}
+@media (max-width:700px){.hero::after{background:linear-gradient(0deg,#fff 20%,#ffffffa6 55%,transparent)}.intro{margin:auto auto 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -268,24 +232,21 @@ try {
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 100), world = new THREE.Group();
   cam.position.z = 11; scene.add(world);
   const spin = new THREE.Group(); world.add(spin);
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 0), new THREE.MeshStandardMaterial({color: 0x2b1d6b, metalness: .75, roughness: .3, flatShading: true}));
-  const shell = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.35, 1)), new THREE.LineBasicMaterial({color: 0x00e5ff, transparent: true, opacity: .6}));
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 0), new THREE.MeshStandardMaterial({color: 0xe9e7f2, metalness: .35, roughness: .25, flatShading: true}));
+  const shell = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.35, 1)), new THREE.LineBasicMaterial({color: 0x3b3f52, transparent: true, opacity: .35}));
   spin.add(core, shell);
   const rings = [[3.1, 1.2, .3], [3.7, 1.9, -.5], [4.3, 1.45, .8]].map(([r, x, y]) => {
     const g = new THREE.Group(); g.rotation.set(x, y, 0);
-    g.add(new THREE.Mesh(new THREE.TorusGeometry(r, .012, 8, 160), new THREE.MeshBasicMaterial({color: 0xff2bd6, transparent: true, opacity: .8})));
-    const dot = new THREE.Mesh(new THREE.SphereGeometry(.13, 24, 24), new THREE.MeshBasicMaterial({color: 0x9ff6ff}));
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(r, .012, 8, 160), new THREE.MeshBasicMaterial({color: 0x2b45d4, transparent: true, opacity: .5})));
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(.13, 24, 24), new THREE.MeshBasicMaterial({color: 0x2b45d4}));
     g.add(dot); spin.add(g); return {dot, r};
   });
   const pts = new Float32Array(900 * 3).map(() => (Math.random() - .5) * 26);
-  const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pts, 3)), new THREE.PointsMaterial({color: 0x8ad8ff, size: .03, transparent: true, opacity: .7}));
-  scene.add(dust, new THREE.AmbientLight(0xffffff, .5));
-  const key = new THREE.PointLight(0xff2bd6, 2.4); key.position.set(6, 4, 6);
-  const rim = new THREE.PointLight(0x00e5ff, 2.4); rim.position.set(-7, -3, 2);
+  const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pts, 3)), new THREE.PointsMaterial({color: 0x8d90a3, size: .03, transparent: true, opacity: .7}));
+  scene.add(dust, new THREE.AmbientLight(0xffffff, .65));
+  const key = new THREE.PointLight(0xfff1dc, .7); key.position.set(6, 4, 6);
+  const rim = new THREE.PointLight(0x9fb0ff, .9); rim.position.set(-7, -3, 2);
   scene.add(key, rim);
-  const grid = new THREE.GridHelper(60, 40, 0xff2bd6, 0x3a2a8a);
-  grid.position.y = -4; grid.material.transparent = true; grid.material.opacity = .55;
-  scene.add(grid);
   let mx = 0, my = 0, visible = true;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
   const size = () => {
@@ -296,7 +257,7 @@ try {
   };
   function draw(ms) {
     const t = ms / 1000;
-    core.rotation.set(t * .15, t * .22, 0); shell.rotation.set(-t * .08, -t * .12, 0); dust.rotation.y = t * .015; grid.position.z = (t * .8) % 1.5;
+    core.rotation.set(t * .15, t * .22, 0); shell.rotation.set(-t * .08, -t * .12, 0); dust.rotation.y = t * .015;
     rings.forEach((o, i) => { const a = t * (.5 - i * .1) + i * 2; o.dot.position.set(Math.cos(a) * o.r, Math.sin(a) * o.r, 0); });
     spin.rotation.y = t * .35; // one full turn in about 18s
     world.rotation.y += (mx * .6 - world.rotation.y) * .05; world.rotation.x += (my * .4 - world.rotation.x) * .05;
