@@ -20,12 +20,14 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:12px;paddi
 .intro h1{font-size:clamp(40px,6.4vw,74px);margin:0 0 20px}
 .intro h1 em{background:linear-gradient(transparent 62%,var(--mark) 62% 90%,transparent 90%)}
 .intro p{color:var(--muted);font-size:19px;max-width:44ch;margin:0 0 28px}
-.stage{height:300px;display:grid;place-items:center;perspective:900px}
-.cube{width:170px;height:170px;position:relative;transform-style:preserve-3d;animation:spin 22s linear infinite}
-.cube span{position:absolute;inset:0;display:grid;place-items:center;border:1.5px solid var(--ink);background:var(--card);font:italic 600 34px Newsreader,Georgia,serif;transform:rotateY(var(--y,0deg)) rotateX(var(--x,0deg)) translateZ(85px);backface-visibility:hidden}
-.cube span:nth-child(2){--y:90deg;background:var(--mark)}.cube span:nth-child(3){--y:180deg}.cube span:nth-child(4){--y:-90deg;background:var(--accent);color:#fff}
-.cube span:nth-child(5){--x:90deg;background:#f0ebe0}.cube span:nth-child(6){--x:-90deg;background:#f0ebe0}
-@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.stage{height:340px;display:grid;place-items:center;perspective:1100px}
+.ring{width:132px;height:168px;position:relative;transform-style:preserve-3d;animation:spin 28s linear infinite}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px;background:var(--c);border:1.5px solid var(--ink);border-radius:12px;transform:rotateY(calc(var(--i) * 45deg)) translateZ(190px);transform-style:preserve-3d}
+.ring div::after{content:"";position:absolute;inset:-1.5px;background:var(--c);border:1.5px solid var(--ink);border-radius:12px;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden}
+.ring b{font:600 21px Newsreader,Georgia,serif}
+.ring code{font:12px/1.4 ui-monospace,Menlo,monospace;background:var(--card);border-radius:6px;padding:8px;overflow-wrap:anywhere}
+.stage:hover .ring{animation-play-state:paused}
+@keyframes spin{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(-360deg)}}
 #projects{padding-block:32px 90px;border-top:1px solid var(--line)}
 .bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:8px}
 .bar h2{font-size:38px;margin:0}
@@ -62,5 +64,5 @@ iframe{width:100%;height:440px;border:1px solid var(--line);border-radius:8px;ba
 .under label{display:flex;gap:8px;align-items:center;margin:0;font-weight:400}
 .under input{width:auto;min-height:0}
 #msg{min-height:1.6em;font-weight:600}
-@media (max-width:760px){.intro{grid-template-columns:1fr;padding-block:44px}.stage{height:230px;order:-1}.cube{scale:.8}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cube{animation-duration:60s}button,.card{transition:none!important}}
+@media (max-width:760px){.intro{grid-template-columns:1fr;padding-block:44px}.stage{height:250px;order:-1}.ring{scale:.68}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring{animation-duration:70s}button,.card{transition:none!important}}

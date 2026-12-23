@@ -6,7 +6,7 @@
 <title>Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <nav class="wrap" id="top"><a class="brand" id="brand" href="./">Repo Hub</a><span class="navbtns"><button id="authBtn">Sign in</button><button id="addBtn" class="primary">Add a repo</button></span></nav>
@@ -16,7 +16,16 @@
     <p id="tagline"></p>
     <a class="btn primary" href="#projects">Browse projects</a>
   </div>
-  <div class="stage" aria-hidden="true"><div class="cube"><span>build</span><span>share</span><span>fork</span><span>star</span><span></span><span></span></div></div>
+  <div class="stage" aria-hidden="true"><div class="ring">
+    <div style="--i:0;--c:#f4d58a"><b>Java</b><code>onEnable();</code></div>
+    <div style="--i:1;--c:#cfe0f5"><b>Python</b><code>print("hi")</code></div>
+    <div style="--i:2;--c:#fff1a8"><b>JavaScript</b><code>listen(3000);</code></div>
+    <div style="--i:3;--c:#f6c9b6"><b>HTML</b><code>&lt;h1&gt;Hi&lt;/h1&gt;</code></div>
+    <div style="--i:4;--c:#d9d2f3"><b>CSS</b><code>display: grid;</code></div>
+    <div style="--i:5;--c:#c4e8e4"><b>Go</b><code>go serve()</code></div>
+    <div style="--i:6;--c:#eedbc6"><b>Rust</b><code>fn main() {}</code></div>
+    <div style="--i:7;--c:#cfe8c9"><b>Shell</b><code>git push</code></div>
+  </div></div>
 </header>
 <main class="wrap" id="projects">
   <div class="bar"><h2>On the shelf</h2><input id="search" type="search" placeholder="Search by name or language" aria-label="Search projects"></div>
