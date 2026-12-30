@@ -47,7 +47,8 @@
   <h2>Add a repository</h2>
   <p class="muted">Signed in as <span id="who"></span></p>
   <p><span id="githubState" class="muted"></span> <button type="button" id="github">Connect GitHub</button></p>
-  <form id="addForm"><label for="newRepo">GitHub URL or owner/repo</label><input id="newRepo" required class="wide"><div class="actions"><button class="primary">Submit for review</button><button type="button" id="signout">Sign out</button></div></form>
+  <div id="ghBox" hidden><h3>Your GitHub repositories</h3><div id="ghRepos"></div></div>
+  <form id="addForm"><label for="newRepo">GitHub URL or owner/repo</label><input id="newRepo" required class="wide"><div class="actions"><button class="primary">Add to Repo Hub</button><button type="button" id="signout">Sign out</button></div></form>
   <p id="addMsg" role="status"></p>
   <h3>Your submissions</h3><div id="mine"></div>
   <div id="adminBox" hidden><h3>Waiting for approval</h3><div id="pending"></div><h3>Live community projects</h3><div id="live"></div></div>
@@ -60,6 +61,6 @@
 </dialog>
 
 <script src="app.js?v=1"></script>
-<script type="module" src="community.js?v=6"></script>
+<script type="module" src="community.js?v=7"></script>
 </body>
 </html>

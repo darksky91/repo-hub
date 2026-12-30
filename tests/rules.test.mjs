@@ -7,7 +7,7 @@ import {doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, 
 let env;
 const ADMIN = 'darksky.guild2011@gmail.com';
 const as = (uid, email = uid + '@x.com', verified = true) => env.authenticatedContext(uid, {email, email_verified: verified, firebase: {identities: {'github.com': ['gh-' + uid]}}}).firestore();
-const data = (uid, repo, extra = {}) => ({repo, uid, approved: false, createdAt: serverTimestamp(), githubId: 'gh-' + uid, ...extra});
+const data = (uid, repo, extra = {}) => ({repo, uid, approved: true, auto: true, createdAt: serverTimestamp(), githubId: 'gh-' + uid, ...extra});
 const id = repo => repo.toLowerCase().replace('/', '~');
 function submit(db, uid, repo, extra) {
   const b = writeBatch(db);
@@ -22,7 +22,7 @@ before(async () => {
 beforeEach(() => env.clearFirestore());
 after(() => env.cleanup());
 
-test('verified user can submit a pending repo', () => ok(submit(as('a'), 'a', 'me/tool')));
+test('verified owner submission goes live', () => ok(submit(as('a'), 'a', 'me/tool')));
 test('signed-out and unverified users cannot submit', async () => {
   await no(submit(env.unauthenticatedContext().firestore(), 'a', 'me/tool'));
   await no(submit(as('a', 'a@x.com', false), 'a', 'me/tool'));
@@ -32,9 +32,9 @@ test('needs a connected GitHub account and its real ID', async () => {
   const plain = env.authenticatedContext('a', {email: 'a@x.com', email_verified: true}).firestore();
   await no(submit(plain, 'a', 'me/tool'));
 });
-test('cannot self-approve, fake the owner, add fields or send bad names', async () => {
+test('cannot skip the owner check, fake the owner, add fields or send bad names', async () => {
   const db = as('a');
-  await no(submit(db, 'a', 'me/tool', {approved: true}));
+  await no(submit(db, 'a', 'me/tool', {auto: false}));
   await no(submit(db, 'a', 'me/tool', {uid: 'b'}));
   await no(submit(db, 'a', 'me/tool', {extra: 1}));
   await no(submit(db, 'a', 'me/<script>'));
@@ -55,11 +55,11 @@ test('rate limit: no skipping the limit record, one per minute, one per batch', 
   await ok(submit(db, 'a', 'me/two'));
 });
 test('pending repos are private; only admin approves and removes', async () => {
-  await ok(submit(as('a'), 'a', 'me/tool'));
+  await ok(submit(as('z', ADMIN), 'z', 'me/tool', {approved: false}));
   const anon = env.unauthenticatedContext().firestore(), admin = as('z', ADMIN), ref = db => doc(db, 'repos', 'me~tool');
   await no(getDoc(ref(anon)));
   await no(getDoc(ref(as('b'))));
-  await ok(getDoc(ref(as('a'))));
+  await ok(getDoc(ref(as('z', ADMIN))));
   await no(updateDoc(ref(as('a')), {approved: true}));
   await no(deleteDoc(ref(as('a'))));
   await no(updateDoc(ref(as('z', ADMIN, false)), {approved: true}));
