@@ -13,8 +13,25 @@ async function start() {
   let user = null;
   const isAdmin = () => !!user && user.emailVerified && user.email === adminEmail;
 
-  const fail = e => say(e.code === 'permission-denied' ? 'Not allowed. It may already be submitted, or you added one less than a minute ago.' : 'Something went wrong: ' + (e.code || e.message));
+  // Numeric ID of the connected GitHub account. The database rules check it against the login token.
+  const githubId = () => user?.providerData.find(p => p.providerId === 'github.com')?.uid;
+  const showGithub = () => {
+    $('github').hidden = !!githubId();
+    $('githubState').textContent = githubId() ? 'GitHub connected. You can add repositories you own.' : 'Connect the GitHub account that owns your repository.';
+  };
+  const linkErrors = {
+    'auth/credential-already-in-use': 'This GitHub account is already connected to another Repo Hub account.',
+    'auth/popup-closed-by-user': 'GitHub window was closed before it finished.',
+    'auth/operation-not-allowed': 'GitHub connection is not switched on yet.'
+  };
+  const fail = e => say(linkErrors[e.code] || (e.code === 'permission-denied' ? 'Not allowed. It may already be submitted, or you added one less than a minute ago.' : 'Something went wrong: ' + (e.code || e.message)));
   const run = fn => async ev => { ev?.preventDefault(); say(''); try { await fn(); } catch (e) { fail(e); } };
+
+  $('github').onclick = run(async () => {
+    await A.linkWithPopup(user, new A.GithubAuthProvider());
+    await user.getIdToken(true); // the new token carries the GitHub ID
+    showGithub();
+  });
 
   $('signout').onclick = run(async () => { await A.signOut(auth); $('add').close(); });
 
@@ -22,6 +39,7 @@ async function start() {
     say('');
     if (!user) return location.assign('login.html');
     $('add').showModal();
+    showGithub();
     run(lists)();
   };
 
@@ -40,11 +58,13 @@ async function start() {
     const name = clean($('newRepo').value);
     if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(name)) return say('Use the format owner/repo.');
     if (!user.emailVerified) return say('Please open the verification link in your email first, then reload this page.');
+    if (!isAdmin() && !githubId()) return say('Connect your GitHub account first.');
     let repo;
     try { repo = await gh('repos/' + name); } catch { return say('Public repository not found on GitHub.'); }
+    if (!isAdmin() && String(repo.owner.id) !== githubId()) return say('You can only add repositories owned by your connected GitHub account.');
     // The limits record lets the database rules allow one submission per minute
     const id = repo.full_name.toLowerCase().replace('/', '~'), batch = F.writeBatch(db);
-    batch.set(F.doc(col, id), {repo: repo.full_name, uid: user.uid, approved: false, createdAt: F.serverTimestamp()});
+    batch.set(F.doc(col, id), {repo: repo.full_name, uid: user.uid, approved: false, createdAt: F.serverTimestamp(), ...(githubId() && {githubId: githubId()})});
     batch.set(F.doc(db, 'limits', user.uid), {last: id, at: F.serverTimestamp()});
     await batch.commit();
     $('newRepo').value = '';
@@ -61,6 +81,11 @@ async function start() {
     box.showModal();
   });
 
+  // For the admin: does the submitter's GitHub account own the repo?
+  async function isOwner({repo, githubId}) {
+    try { return String((await gh('repos/' + repo)).owner.id) === githubId; } catch { return false; }
+  }
+
   function rows(target, docs, admin) {
     $(target).innerHTML = docs.length ? '' : '<p class="muted">Nothing here yet.</p>';
     docs.forEach(d => {
@@ -69,7 +94,14 @@ async function start() {
       const link = Object.assign(document.createElement('a'), {textContent: repo, href: 'https://github.com/' + repo, target: '_blank', rel: 'noopener'});
       const button = (text, fn) => Object.assign(document.createElement('button'), {textContent: text, type: 'button', onclick: run(async () => { await fn(); await lists(); })});
       row.append(link, Object.assign(document.createElement('span'), {className: 'muted', textContent: approved ? 'Live' : 'Pending'}));
-      if (admin) row.append(button('Approve', () => F.updateDoc(d.ref, {approved: true})));
+      if (admin) {
+        const check = Object.assign(document.createElement('span'), {className: 'muted', textContent: 'Checking owner...'});
+        row.append(check);
+        isOwner(d.data()).then(ok => {
+          check.textContent = ok ? 'Owner verified' : 'Owner not verified';
+          if (ok) check.after(button('Approve', () => F.updateDoc(d.ref, {approved: true})));
+        });
+      }
       if (isAdmin()) row.append(button('Remove', async () => { if (await confirmRemove(repo)) await F.deleteDoc(d.ref); }));
       $(target).append(row);
     });

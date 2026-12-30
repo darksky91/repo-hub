@@ -18,13 +18,16 @@ service cloud.firestore {
 
       allow read: if resource.data.approved == true || mine() || admin();
       allow create: if verified()
-        && request.resource.data.keys().hasOnly(['repo', 'uid', 'approved', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['repo', 'uid', 'approved', 'createdAt', 'githubId'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.approved == false
         && request.resource.data.createdAt == request.time
         && request.resource.data.repo.size() <= 140
         && request.resource.data.repo.matches('^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$')
         && id == request.resource.data.repo.lower().replace('/', '~')
+        // Everyone except the admin: githubId must be the GitHub account connected to this login
+        && (admin() || ('github.com' in request.auth.token.firebase.identities
+          && request.resource.data.githubId == request.auth.token.firebase.identities['github.com'][0]))
         // Everyone except the admin: one submission per minute (see /limits)
         && (admin() || (getAfter(limit()).data.last == id && getAfter(limit()).data.at == request.time));
       allow update: if admin()
