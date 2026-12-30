@@ -31,6 +31,7 @@ async function start() {
     await A.linkWithPopup(user, new A.GithubAuthProvider());
     await user.getIdToken(true); // the new token carries the GitHub ID
     showGithub();
+    await myRepos();
   });
 
   $('signout').onclick = run(async () => { await A.signOut(auth); $('add').close(); });
@@ -40,7 +41,7 @@ async function start() {
     if (!user) return location.assign('login.html');
     $('add').showModal();
     showGithub();
-    run(lists)();
+    run(async () => { await lists(); await myRepos(); })();
   };
 
   A.onAuthStateChanged(auth, async u => {
@@ -54,9 +55,8 @@ async function start() {
     }
   });
 
-  $('addForm').onsubmit = run(async () => {
-    const name = clean($('newRepo').value);
-    if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(name)) return say('Use the format owner/repo.');
+  // Saves one repo. It goes live at once because the owner matches the connected GitHub account.
+  async function submit(name) {
     if (!user.emailVerified) return say('Please open the verification link in your email first, then reload this page.');
     if (!isAdmin() && !githubId()) return say('Connect your GitHub account first.');
     let repo;
@@ -64,13 +64,49 @@ async function start() {
     if (!isAdmin() && String(repo.owner.id) !== githubId()) return say('You can only add repositories owned by your connected GitHub account.');
     // The limits record lets the database rules allow one submission per minute
     const id = repo.full_name.toLowerCase().replace('/', '~'), batch = F.writeBatch(db);
-    batch.set(F.doc(col, id), {repo: repo.full_name, uid: user.uid, approved: false, createdAt: F.serverTimestamp(), ...(githubId() && {githubId: githubId()})});
+    batch.set(F.doc(col, id), {repo: repo.full_name, uid: user.uid, approved: true, createdAt: F.serverTimestamp(), ...(!isAdmin() && {auto: true, githubId: githubId()})});
     batch.set(F.doc(db, 'limits', user.uid), {last: id, at: F.serverTimestamp()});
     await batch.commit();
-    $('newRepo').value = '';
-    say('Submitted. It will appear once approved.');
+    if (!repos.some(r => r.full_name === repo.full_name)) { repos.push(repo); refresh(); }
+    say(repo.full_name + ' is now live on Repo Hub.');
     await lists();
+    await myRepos();
+  }
+
+  $('addForm').onsubmit = run(async () => {
+    const name = clean($('newRepo').value);
+    if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(name)) return say('Use the format owner/repo.');
+    await submit(name);
+    $('newRepo').value = '';
   });
+
+  // Public repositories of the connected GitHub account, each with an add button
+  async function myRepos() {
+    const box = $('ghRepos'), id = githubId();
+    $('ghBox').hidden = !id;
+    if (!id) return;
+    box.textContent = 'Loading your repositories...';
+    try {
+      const {login} = await gh('user/' + id), all = [];
+      for (let page = 1; page <= 3; page++) {
+        const part = await gh(`users/${login}/repos?type=owner&sort=updated&per_page=100&page=${page}`);
+        all.push(...part);
+        if (part.length < 100) break;
+      }
+      const added = new Set(repos.map(r => r.full_name));
+      box.innerHTML = all.length ? '' : '<p class="muted">No public repositories found.</p>';
+      all.forEach(r => {
+        const row = document.createElement('div'), done = added.has(r.full_name);
+        row.className = 'row';
+        const link = Object.assign(document.createElement('a'), {textContent: r.name, href: 'https://github.com/' + r.full_name, target: '_blank', rel: 'noopener'});
+        const add = Object.assign(document.createElement('button'), {type: 'button', textContent: done ? 'Added' : 'Add to Repo Hub', disabled: done, onclick: run(() => submit(r.full_name))});
+        row.append(link, Object.assign(document.createElement('span'), {className: 'muted', textContent: r.fork ? 'Fork' : r.language || ''}), add);
+        box.append(row);
+      });
+    } catch {
+      box.textContent = 'Could not load your repositories (GitHub limit). Try again later or type the name below.';
+    }
+  }
 
   // Resolves true only if the admin presses "Yes, remove" (Cancel and Esc keep the repo)
   const confirmRemove = repo => new Promise(done => {
@@ -99,7 +135,7 @@ async function start() {
         row.append(check);
         isOwner(d.data()).then(ok => {
           check.textContent = ok ? 'Owner verified' : 'Owner not verified';
-          if (ok) check.after(button('Approve', () => F.updateDoc(d.ref, {approved: true})));
+          if (ok && !approved) check.after(button('Approve', () => F.updateDoc(d.ref, {approved: true})));
         });
       }
       if (isAdmin()) row.append(button('Remove', async () => { if (await confirmRemove(repo)) await F.deleteDoc(d.ref); }));
@@ -122,7 +158,9 @@ async function start() {
   const snap = await F.getDocs(F.query(col, F.where('approved', '==', true)));
   const found = await Promise.allSettled(snap.docs.map(d => gh('repos/' + d.data().repo)));
   const have = new Set(repos.map(r => r.full_name));
-  repos.push(...found.filter(r => r.status === 'fulfilled' && !have.has(r.value.full_name)).map(r => r.value));
+  // Self-published entries are shown only if the submitter's GitHub account owns the repo
+  const owned = (r, i) => { const d = snap.docs[i].data(); return !d.auto || String(r.value.owner.id) === d.githubId; };
+  repos.push(...found.filter((r, i) => r.status === 'fulfilled' && owned(r, i) && !have.has(r.value.full_name)).map(r => r.value));
   refresh();
 }
 
