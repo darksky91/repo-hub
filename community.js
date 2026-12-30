@@ -62,6 +62,7 @@ async function start() {
     let repo;
     try { repo = await gh('repos/' + name); } catch { return say('Public repository not found on GitHub.'); }
     if (!isAdmin() && String(repo.owner.id) !== githubId()) return say('You can only add repositories owned by your connected GitHub account.');
+    if (!await confirmAdd(repo)) return;
     // The limits record lets the database rules allow one submission per minute
     const id = repo.full_name.toLowerCase().replace('/', '~'), batch = F.writeBatch(db);
     batch.set(F.doc(col, id), {repo: repo.full_name, uid: user.uid, approved: true, createdAt: F.serverTimestamp(), ...(!isAdmin() && {auto: true, githubId: githubId()})});
@@ -73,11 +74,22 @@ async function start() {
     await myRepos();
   }
 
+  // Preview page. Resolves true only if "Add to Repo Hub" is pressed (Back and Esc cancel)
+  const confirmAdd = r => new Promise(done => {
+    const box = $('preview');
+    $('previewName').textContent = r.full_name;
+    $('previewDesc').textContent = r.description || 'No description';
+    $('previewMeta').textContent = `${r.language || 'Other'} · ★ ${r.stargazers_count}${r.fork ? ' · Fork' : ''}`;
+    $('previewLink').href = 'https://github.com/' + r.full_name;
+    box.returnValue = '';
+    box.onclose = () => done(box.returnValue === 'add');
+    box.showModal();
+  });
+
   $('addForm').onsubmit = run(async () => {
     const name = clean($('newRepo').value);
     if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(name)) return say('Use the format owner/repo.');
     await submit(name);
-    $('newRepo').value = '';
   });
 
   // Public repositories of the connected GitHub account, each with an add button
