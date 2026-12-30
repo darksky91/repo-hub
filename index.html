@@ -54,6 +54,15 @@
   <div id="adminBox" hidden><h3>Waiting for approval</h3><div id="pending"></div><h3>Live community projects</h3><div id="live"></div></div>
 </dialog>
 
+<dialog id="preview" aria-labelledby="previewName">
+  <p class="muted">Check before adding</p>
+  <h2 id="previewName"></h2>
+  <p id="previewDesc"></p>
+  <p id="previewMeta" class="muted"></p>
+  <p><a id="previewLink" target="_blank" rel="noopener">View on GitHub</a></p>
+  <form method="dialog" class="actions"><button value="back" autofocus>Back</button><button value="add" class="primary">Add to Repo Hub</button></form>
+</dialog>
+
 <dialog id="confirm" aria-labelledby="confirmTitle">
   <h2 id="confirmTitle">Remove this repository?</h2>
   <p><strong id="confirmName"></strong> will be removed from Repo Hub. The repository on GitHub is not affected.</p>
@@ -61,6 +70,6 @@
 </dialog>
 
 <script src="app.js?v=1"></script>
-<script type="module" src="community.js?v=7"></script>
+<script type="module" src="community.js?v=8"></script>
 </body>
 </html>
