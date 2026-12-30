@@ -6,8 +6,8 @@ import {doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, 
 
 let env;
 const ADMIN = 'darksky.guild2011@gmail.com';
-const as = (uid, email = uid + '@x.com', verified = true) => env.authenticatedContext(uid, {email, email_verified: verified}).firestore();
-const data = (uid, repo, extra = {}) => ({repo, uid, approved: false, createdAt: serverTimestamp(), ...extra});
+const as = (uid, email = uid + '@x.com', verified = true) => env.authenticatedContext(uid, {email, email_verified: verified, firebase: {identities: {'github.com': ['gh-' + uid]}}}).firestore();
+const data = (uid, repo, extra = {}) => ({repo, uid, approved: false, createdAt: serverTimestamp(), githubId: 'gh-' + uid, ...extra});
 const id = repo => repo.toLowerCase().replace('/', '~');
 function submit(db, uid, repo, extra) {
   const b = writeBatch(db);
@@ -26,6 +26,11 @@ test('verified user can submit a pending repo', () => ok(submit(as('a'), 'a', 'm
 test('signed-out and unverified users cannot submit', async () => {
   await no(submit(env.unauthenticatedContext().firestore(), 'a', 'me/tool'));
   await no(submit(as('a', 'a@x.com', false), 'a', 'me/tool'));
+});
+test('needs a connected GitHub account and its real ID', async () => {
+  await no(submit(as('a'), 'a', 'me/tool', {githubId: 'gh-b'}));
+  const plain = env.authenticatedContext('a', {email: 'a@x.com', email_verified: true}).firestore();
+  await no(submit(plain, 'a', 'me/tool'));
 });
 test('cannot self-approve, fake the owner, add fields or send bad names', async () => {
   const db = as('a');
