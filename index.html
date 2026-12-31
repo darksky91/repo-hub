@@ -5,19 +5,23 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.googleapis.com https://api.github.com; frame-src https://repo-hub-4b234.firebaseapp.com https://apis.google.com https:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090d">
 <title>Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
+<a class="skip" href="#projects">Skip to content</a>
 <nav class="wrap" id="top"><a class="brand" id="brand" href="./">Repo Hub</a><span class="navlinks"><a href="#projects">Projects</a><a href="#how">How it works</a><a href="about.html">About</a></span><span class="navbtns"><button id="authBtn">Sign in</button><button id="addBtn" class="primary">Add a repo</button></span></nav>
 <header class="wrap hero">
   <h1>Good projects deserve to be <em>found.</em></h1>
   <p id="tagline"></p>
   <div class="actions"><a class="btn primary" href="#projects">Browse projects</a><a class="btn" href="#how">How it works</a></div>
 </header>
-<section class="wrap section" aria-label="Features">
+<section class="wrap section" aria-labelledby="features">
+  <h2 id="features" class="sr">Features</h2>
   <div class="bento">
     <div class="tile big"><h3>Only your own repos</h3><p>Connect GitHub and add the repositories your account owns. Ownership is checked before a project appears.</p></div>
     <div class="tile"><h3>Read before you use</h3><p>Open a project to read its README without leaving the page.</p></div>
@@ -26,9 +30,9 @@
   </div>
 </section>
 <main class="wrap" id="projects">
-  <div class="bar"><h2>On the shelf</h2><input id="search" type="search" placeholder="Search by name or language" aria-label="Search projects"></div>
+  <div class="bar"><h2>On the shelf</h2><input id="search" name="q" type="search" autocomplete="off" placeholder="Search by name or language…" aria-label="Search projects"></div>
   <dl id="stats"></dl>
-  <div id="status" class="muted" role="status">Loading...</div>
+  <div id="status" class="muted" role="status">Loading…</div>
   <div id="grid"></div>
 </main>
 <section class="wrap section" id="how">
@@ -51,14 +55,14 @@
 </section>
 <footer class="wrap"><span>Repo Hub. Every project here lives on GitHub.</span><span class="navlinks"><a href="about.html">About</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></span></footer>
 
-<dialog id="detail">
+<dialog id="detail" aria-labelledby="detailTitle">
   <button data-close>Close</button>
   <div id="body"></div>
 </dialog>
 
-<dialog id="add">
+<dialog id="add" aria-labelledby="addTitle">
   <button data-close>Close</button>
-  <h2>Add a repository</h2>
+  <h2 id="addTitle">Add a repository</h2>
   <p><span id="githubState" class="muted"></span> <button type="button" id="github">Connect GitHub</button></p>
   <div id="ghBox" hidden><h3>Your GitHub repositories</h3><div id="ghRepos"></div></div>
   <p id="addMsg" role="status"></p>
@@ -102,7 +106,7 @@
   <form method="dialog" class="actions"><button value="cancel" autofocus>Cancel</button><button value="remove" class="danger">Yes, remove</button></form>
 </dialog>
 
-<script src="app.js?v=1"></script>
-<script type="module" src="community.js?v=13"></script>
+<script src="app.js?v=2"></script>
+<script type="module" src="community.js?v=14"></script>
 </body>
 </html>

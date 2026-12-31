@@ -39,9 +39,20 @@ async function load() {
 }
 
 function refresh() {
-  const stats = [['Projects', repos.length], ['Languages', new Set(repos.map(r => r.language).filter(Boolean)).size], ['GitHub stars', repos.reduce((n, r) => n + r.stargazers_count, 0).toLocaleString('en')]];
+  const stats = [['Projects', repos.length], ['Languages', new Set(repos.map(r => r.language).filter(Boolean)).size], ['GitHub stars', repos.reduce((n, r) => n + r.stargazers_count, 0).toLocaleString()]];
   $('stats').innerHTML = repos.length ? stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') : '';
   render();
+  // A shared link such as ?repo=owner/name opens that project once it has loaded
+  const wanted = repos.find(r => r.full_name === linked);
+  if (wanted) { linked = null; open_(wanted); }
+}
+
+// Keep the search text and the open project in the address bar, so the link can be shared
+let linked = new URLSearchParams(location.search).get('repo');
+function setParam(key, value) {
+  const url = new URL(location.href);
+  value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
+  history.replaceState(null, '', url);
 }
 
 function render() {
@@ -67,7 +78,7 @@ async function open_(r) {
     if (u.protocol === 'https:') frame = `<h3>Live preview</h3><iframe src="${esc(u.href)}" title="Live preview" referrerpolicy="no-referrer" sandbox="allow-scripts allow-forms allow-popups${u.origin === location.origin ? '' : ' allow-same-origin'}"></iframe>`;
   } catch {}
   const link = (href, text, cls = '') => `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
-  $('body').innerHTML = `<h2>${esc(r.full_name)}</h2><p>${esc(r.description)}</p>
+  $('body').innerHTML = `<h2 id="detailTitle">${esc(r.full_name)}</h2><p>${esc(r.description)}</p>
     <div class="actions" id="actions">
       ${demo ? link(demo, 'Open app', 'primary') : ''}
       ${link(r.html_url + '/archive/HEAD.zip', 'Download ZIP')}
@@ -76,8 +87,9 @@ async function open_(r) {
     </div>
     <pre>git clone ${esc(r.clone_url)}</pre>
     ${frame}
-    <h3>About (README)</h3><div id="readme">Loading...</div>`;
+    <h3>About (README)</h3><div id="readme">Loading…</div>`;
   $('detail').showModal();
+  setParam('repo', r.full_name);
   const box = $('readme'), actions = $('actions');
 
   gh(`repos/${r.full_name}/releases/latest`).then(rel => {
@@ -98,8 +110,9 @@ async function open_(r) {
   }
 }
 
-$('search').oninput = render;
+$('search').value = new URLSearchParams(location.search).get('q') || '';
+$('search').oninput = () => { setParam('q', $('search').value); render(); };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
-$('detail').onclose = () => $('body').innerHTML = '';
+$('detail').onclose = () => { $('body').innerHTML = ''; setParam('repo'); };
 
 const ready = load();

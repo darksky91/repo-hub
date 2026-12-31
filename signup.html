@@ -5,10 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.googleapis.com; frame-src https://repo-hub-4b234.firebaseapp.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090d">
 <title>Create account · Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body data-page="signup">
 <nav class="wrap"><a class="brand" href="./">Repo Hub</a><a href="./">Back to projects</a></nav>
@@ -18,11 +20,11 @@
   <button type="button" id="githubLogin" class="wide"><svg fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg> Continue with GitHub</button>
   <div class="or">or with email</div>
   <form id="form">
-    <label for="name">Your name</label><input id="name" autocomplete="name" required maxlength="60">
-    <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+    <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="60">
+    <label for="email">Email</label><input id="email" name="email" type="email" spellcheck="false" autocomplete="email" required>
     <p class="muted hint">We recommend using the same email address as your GitHub account. To add a repository, you also need to connect GitHub.</p>
-    <label for="password">Password</label><input id="password" data-pass type="password" autocomplete="new-password" minlength="8" required>
-    <label for="confirm">Type the password again</label><input id="confirm" data-pass type="password" autocomplete="new-password" minlength="8" required>
+    <label for="password">Password</label><input id="password" name="password" data-pass type="password" autocomplete="new-password" minlength="8" required>
+    <label for="confirm">Type the password again</label><input id="confirm" name="confirm" data-pass type="password" autocomplete="new-password" minlength="8" required>
     <div class="under"><label><input type="checkbox" id="show"> Show password</label></div>
     <label class="agree"><input type="checkbox" id="agree" required> <span>I agree to the <a href="terms.html" target="_blank">Terms</a> and <a href="privacy.html" target="_blank">Privacy Policy</a></span></label>
     <button class="primary wide">Create account</button>
@@ -30,6 +32,6 @@
   <p id="msg" role="status"></p>
   <p>Already have an account? <a href="login.html">Sign in</a></p>
 </main>
-<script type="module" src="auth.js?v=5"></script>
+<script type="module" src="auth.js?v=6"></script>
 </body>
 </html>
