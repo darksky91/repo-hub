@@ -32,7 +32,7 @@ async function start() {
   };
   const home = () => location.assign('./');
 
-  $('google').onclick = run(async () => { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); home(); });
+  $('google').onclick = run(async () => { if (signup && !$('agree').checked) return say('Please tick "I agree" first.'); await A.signInWithPopup(auth, new A.GoogleAuthProvider()); home(); });
   $('form').onsubmit = run(async () => {
     const email = $('email').value.trim(), password = $('password').value;
     if (!signup) { await A.signInWithEmailAndPassword(auth, email, password); return home(); }
