@@ -136,12 +136,6 @@ async function start() {
     box.showModal();
   });
 
-  $('addForm').onsubmit = run(async () => {
-    const name = clean($('newRepo').value);
-    if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(name)) return say('Use the format owner/repo.');
-    await submit(name);
-  });
-
   // Public repositories of the connected GitHub account, each with an add button
   async function myRepos() {
     const box = $('ghRepos'), id = githubId();
@@ -169,7 +163,7 @@ async function start() {
         box.append(card);
       });
     } catch {
-      box.textContent = 'Could not load your repositories (GitHub limit). Try again later or type the name below.';
+      box.textContent = 'Could not load your repositories (GitHub limit). Please try again later.';
     }
   }
 

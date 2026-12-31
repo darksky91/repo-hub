@@ -8,7 +8,7 @@
 <title>Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <nav class="wrap" id="top"><a class="brand" id="brand" href="./">Repo Hub</a><span class="navlinks"><a href="#projects">Projects</a><a href="#how">How it works</a><a href="about.html">About</a></span><span class="navbtns"><button id="authBtn">Sign in</button><button id="addBtn" class="primary">Add a repo</button></span></nav>
@@ -61,7 +61,6 @@
   <h2>Add a repository</h2>
   <p><span id="githubState" class="muted"></span> <button type="button" id="github">Connect GitHub</button></p>
   <div id="ghBox" hidden><h3>Your GitHub repositories</h3><div id="ghRepos"></div></div>
-  <form id="addForm"><label for="newRepo">GitHub URL or owner/repo</label><input id="newRepo" required class="wide"><div class="actions"><button class="primary">Add to Repo Hub</button></div></form>
   <p id="addMsg" role="status"></p>
 </dialog>
 
@@ -104,6 +103,6 @@
 </dialog>
 
 <script src="app.js?v=1"></script>
-<script type="module" src="community.js?v=12"></script>
+<script type="module" src="community.js?v=13"></script>
 </body>
 </html>
