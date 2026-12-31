@@ -7,35 +7,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<nav class="wrap" id="top"><a class="brand" id="brand" href="./">Repo Hub</a><span class="navbtns"><button id="authBtn">Sign in</button><button id="addBtn" class="primary">Add a repo</button></span></nav>
-<header class="wrap intro">
-  <div>
-    <h1>Good projects deserve to be <em>found.</em></h1>
-    <p id="tagline"></p>
-    <a class="btn primary" href="#projects">Browse projects</a>
-  </div>
-  <div class="stage" aria-hidden="true"><div class="ring">
-    <div style="--i:0;--c:#f4d58a"><b>Java</b><code>onEnable();</code></div>
-    <div style="--i:1;--c:#cfe0f5"><b>Python</b><code>print("hi")</code></div>
-    <div style="--i:2;--c:#fff1a8"><b>JavaScript</b><code>listen(3000);</code></div>
-    <div style="--i:3;--c:#f6c9b6"><b>HTML</b><code>&lt;h1&gt;Hi&lt;/h1&gt;</code></div>
-    <div style="--i:4;--c:#d9d2f3"><b>CSS</b><code>display: grid;</code></div>
-    <div style="--i:5;--c:#c4e8e4"><b>Go</b><code>go serve()</code></div>
-    <div style="--i:6;--c:#eedbc6"><b>Rust</b><code>fn main() {}</code></div>
-    <div style="--i:7;--c:#cfe8c9"><b>Shell</b><code>git push</code></div>
-  </div></div>
+<nav class="wrap" id="top"><a class="brand" id="brand" href="./">Repo Hub</a><span class="navlinks"><a href="#projects">Projects</a><a href="#how">How it works</a><a href="about.html">About</a></span><span class="navbtns"><button id="authBtn">Sign in</button><button id="addBtn" class="primary">Add a repo</button></span></nav>
+<header class="wrap hero">
+  <h1>Good projects deserve to be <em>found.</em></h1>
+  <p id="tagline"></p>
+  <div class="actions"><a class="btn primary" href="#projects">Browse projects</a><a class="btn" href="#how">How it works</a></div>
 </header>
+<section class="wrap section" aria-label="Features">
+  <div class="bento">
+    <div class="tile big"><h3>Only your own repos</h3><p>Connect GitHub and add the repositories your account owns. Ownership is checked before a project appears.</p></div>
+    <div class="tile"><h3>Read before you use</h3><p>Open a project to read its README without leaving the page.</p></div>
+    <div class="tile"><h3>Download or clone</h3><p>Get the ZIP or copy the clone command.</p></div>
+    <div class="tile big"><h3>Try it live</h3><p>Projects with a website link can show a live preview.</p></div>
+  </div>
+</section>
 <main class="wrap" id="projects">
   <div class="bar"><h2>On the shelf</h2><input id="search" type="search" placeholder="Search by name or language" aria-label="Search projects"></div>
   <dl id="stats"></dl>
   <div id="status" class="muted" role="status">Loading...</div>
   <div id="grid"></div>
 </main>
-<footer class="wrap"><span>Every project here lives on GitHub.</span><a href="#top">Back to top</a></footer>
+<section class="wrap section" id="how">
+  <h2>How it works</h2>
+  <div class="bento">
+    <div class="tile"><span class="step">Step 1</span><h3>Create an account</h3><p>Sign up with Google or email.</p></div>
+    <div class="tile"><span class="step">Step 2</span><h3>Connect GitHub</h3><p>Press Add a repo, then Connect GitHub.</p></div>
+    <div class="tile"><span class="step">Step 3</span><h3>Pick a project</h3><p>Choose a repository, check the preview and add it.</p></div>
+  </div>
+</section>
+<section class="wrap section">
+  <h2>Questions</h2>
+  <details><summary>Is it free?</summary><p>Yes. Browsing and adding projects cost nothing.</p></details>
+  <details><summary>Can I add someone else's repository?</summary><p>No. You can add only repositories owned by the GitHub account you connect.</p></details>
+  <details><summary>Does Repo Hub copy my code?</summary><p>No. Your code stays on GitHub. We store the repository name and show what GitHub makes public.</p></details>
+  <details><summary>How do I remove my project?</summary><p>Email <a href="mailto:darksky.guild2011@gmail.com">darksky.guild2011@gmail.com</a> and ask for it to be removed.</p></details>
+</section>
+<section class="wrap section">
+  <div class="bento"><div class="tile full"><h3>Built something useful?</h3><p>Create your account and put it on the shelf.</p><div class="actions"><a class="btn primary" href="signup.html">Create an account</a></div></div></div>
+</section>
+<footer class="wrap"><span>Repo Hub. Every project here lives on GitHub.</span><span class="navlinks"><a href="about.html">About</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></span></footer>
 
 <dialog id="detail">
   <button data-close>Close</button>

@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create account · Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body data-page="signup">
 <nav class="wrap"><a class="brand" href="./">Repo Hub</a><a href="./">Back to projects</a></nav>
@@ -23,11 +23,12 @@
     <label for="password">Password</label><input id="password" data-pass type="password" autocomplete="new-password" minlength="8" required>
     <label for="confirm">Type the password again</label><input id="confirm" data-pass type="password" autocomplete="new-password" minlength="8" required>
     <div class="under"><label><input type="checkbox" id="show"> Show password</label></div>
+    <label class="agree"><input type="checkbox" id="agree" required> <span>I agree to the <a href="terms.html" target="_blank">Terms</a> and <a href="privacy.html" target="_blank">Privacy Policy</a></span></label>
     <button class="primary wide">Create account</button>
   </form>
   <p id="msg" role="status"></p>
   <p>Already have an account? <a href="login.html">Sign in</a></p>
 </main>
-<script type="module" src="auth.js?v=2"></script>
+<script type="module" src="auth.js?v=3"></script>
 </body>
 </html>
