@@ -23,6 +23,7 @@ async function start() {
     'auth/weak-password': 'Please use at least 8 characters for your password.',
     'auth/invalid-email': 'That email address does not look right.',
     'auth/popup-closed-by-user': 'Google sign-in was closed before it finished.',
+    'auth/account-exists-with-different-credential': 'You already have an account with this email. Sign in with Google or your password, then press Add a repo and Connect GitHub.',
     'auth/unauthorized-domain': 'This website is not yet allowed in Firebase settings.',
     'auth/operation-not-allowed': 'This sign-in method is not switched on yet.'
   };
@@ -33,6 +34,14 @@ async function start() {
   const home = () => location.assign('./');
 
   $('google').onclick = run(async () => { if (signup && !$('agree').checked) return say('Please tick "I agree" first.'); await A.signInWithPopup(auth, new A.GoogleAuthProvider()); home(); });
+  $('githubLogin').onclick = run(async () => {
+    if (signup && !$('agree').checked) return say('Please tick "I agree" first.');
+    const {user} = await A.signInWithPopup(auth, new A.GithubAuthProvider());
+    if (user.emailVerified || !user.email) return home();
+    // Adding a repo needs a verified email, and GitHub sign-in may not mark it verified
+    await A.sendEmailVerification(user);
+    say('Signed in with GitHub. We sent a link to ' + user.email + '. Open it once, then go to the home page.');
+  });
   $('form').onsubmit = run(async () => {
     const email = $('email').value.trim(), password = $('password').value;
     if (!signup) { await A.signInWithEmailAndPassword(auth, email, password); return home(); }
