@@ -64,7 +64,7 @@ async function start() {
 
   // Photo, name and badges at the top of the account screen
   function showProfile() {
-    const name = user.displayName || user.email.split('@')[0];
+    const name = user.displayName || (user.email || 'user').split('@')[0];
     const photo = user.photoURL || user.providerData.find(p => p.photoURL)?.photoURL;
     const avatar = $('avatar');
     avatar.textContent = photo ? '' : name[0].toUpperCase();
