@@ -8,7 +8,7 @@
 <title>Sign in · Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body data-page="login">
 <nav class="wrap"><a class="brand" href="./">Repo Hub</a><a href="./">Back to projects</a></nav>
@@ -19,6 +19,7 @@
   <div class="or">or with email</div>
   <form id="form">
     <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+    <p class="muted hint">We recommend using the same email address as your GitHub account. To add a repository, you also need to connect GitHub.</p>
     <label for="password">Password</label><input id="password" data-pass type="password" autocomplete="current-password" minlength="6" required>
     <div class="under"><label><input type="checkbox" id="show"> Show password</label><button type="button" class="link" id="reset">Forgot password?</button></div>
     <button class="primary wide">Sign in</button>

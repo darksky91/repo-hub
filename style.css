@@ -105,3 +105,4 @@ dialog.ask{width:min(420px,92vw);text-align:center}dialog.ask h2{margin:0 0 8px;
 .repo-meta{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:12px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:#8b7cff1a}
 .repo-card button{width:100%}
 @media (prefers-reduced-motion:reduce){.repo-card{animation:none}}
+.auth .hint{font-size:14px;margin:8px 0 16px}
