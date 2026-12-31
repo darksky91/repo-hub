@@ -22,8 +22,8 @@ async function start() {
     'auth/email-already-in-use': 'You already have an account with this email. Try signing in.',
     'auth/weak-password': 'Please use at least 8 characters for your password.',
     'auth/invalid-email': 'That email address does not look right.',
-    'auth/popup-closed-by-user': 'Google sign-in was closed before it finished.',
-    'auth/account-exists-with-different-credential': 'You already have an account with this email. Sign in with Google or your password, then press Add a repo and Connect GitHub.',
+    'auth/popup-closed-by-user': 'GitHub sign-in was closed before it finished.',
+    'auth/account-exists-with-different-credential': 'You already have an account with this email. Sign in with your email and password (use Forgot password if you never set one), then press Add a repo and Connect GitHub.',
     'auth/unauthorized-domain': 'This website is not yet allowed in Firebase settings.',
     'auth/operation-not-allowed': 'This sign-in method is not switched on yet.'
   };
@@ -33,7 +33,6 @@ async function start() {
   };
   const home = () => location.assign('./');
 
-  $('google').onclick = run(async () => { if (signup && !$('agree').checked) return say('Please tick "I agree" first.'); await A.signInWithPopup(auth, new A.GoogleAuthProvider()); home(); });
   $('githubLogin').onclick = run(async () => {
     if (signup && !$('agree').checked) return say('Please tick "I agree" first.');
     const {user} = await A.signInWithPopup(auth, new A.GithubAuthProvider());
