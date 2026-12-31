@@ -8,7 +8,7 @@
 <title>Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <nav class="wrap" id="top"><a class="brand" id="brand" href="./">Repo Hub</a><span class="navlinks"><a href="#projects">Projects</a><a href="#how">How it works</a><a href="about.html">About</a></span><span class="navbtns"><button id="authBtn">Sign in</button><button id="addBtn" class="primary">Add a repo</button></span></nav>
@@ -59,13 +59,27 @@
 <dialog id="add">
   <button data-close>Close</button>
   <h2>Add a repository</h2>
-  <p class="muted">Signed in as <span id="who"></span></p>
   <p><span id="githubState" class="muted"></span> <button type="button" id="github">Connect GitHub</button></p>
   <div id="ghBox" hidden><h3>Your GitHub repositories</h3><div id="ghRepos"></div></div>
-  <form id="addForm"><label for="newRepo">GitHub URL or owner/repo</label><input id="newRepo" required class="wide"><div class="actions"><button class="primary">Add to Repo Hub</button><button type="button" id="signout">Sign out</button></div></form>
+  <form id="addForm"><label for="newRepo">GitHub URL or owner/repo</label><input id="newRepo" required class="wide"><div class="actions"><button class="primary">Add to Repo Hub</button></div></form>
   <p id="addMsg" role="status"></p>
-  <h3>Your submissions</h3><div id="mine"></div>
-  <div id="adminBox" hidden><h3>Waiting for approval</h3><div id="pending"></div><h3>Live community projects</h3><div id="live"></div></div>
+</dialog>
+
+<dialog id="account" aria-labelledby="accName">
+  <div class="cover"><button data-close>Close</button></div>
+  <div class="profile">
+    <div id="avatar" aria-hidden="true"></div>
+    <h2 id="accName"></h2>
+    <p id="who" class="muted"></p>
+    <div id="badges"></div>
+    <div class="actions"><button type="button" class="primary" id="accAdd">+ Add a repo</button><button type="button" id="accGithub">Connect GitHub</button><button type="button" id="signout">Sign out</button></div>
+    <p id="accMsg" role="status"></p>
+    <div class="stats"><div><b id="sProjects">0</b>Live projects</div><div><b id="sStars">0</b>GitHub stars</div><div><b id="sLangs">0</b>Languages</div></div>
+    <h3>Your projects</h3>
+    <div id="mine"></div>
+    <p id="empty" class="muted" hidden>Your shelf is empty. Add your first project.</p>
+    <div id="adminBox" hidden><h3>Waiting for approval</h3><div id="pending"></div><h3>Live community projects</h3><div id="live"></div></div>
+  </div>
 </dialog>
 
 <dialog id="preview" aria-labelledby="previewName">
@@ -84,6 +98,6 @@
 </dialog>
 
 <script src="app.js?v=1"></script>
-<script type="module" src="community.js?v=8"></script>
+<script type="module" src="community.js?v=9"></script>
 </body>
 </html>
