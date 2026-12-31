@@ -8,7 +8,10 @@ if (window.top !== window.self) {
 }
 
 const $ = id => document.getElementById(id);
-const say = text => $('msg').textContent = text;
+const say = text => {
+  $('msg').textContent = text;
+  if (text) $('msg').scrollIntoView({block: 'nearest'}); // errors must not stay below the screen
+};
 const CDN = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 const signup = document.body.dataset.page === 'signup';
 
@@ -34,17 +37,22 @@ async function start() {
   const home = () => location.assign('./');
 
   $('githubLogin').onclick = run(async () => {
-    if (signup && !$('agree').checked) return say('Please tick "I agree" first.');
+    if (signup && !$('agree').checked) return say('Please tick “I agree” first.');
     const {user} = await A.signInWithPopup(auth, new A.GithubAuthProvider());
     if (user.emailVerified || !user.email) return home();
     // Adding a repo needs a verified email, and GitHub sign-in may not mark it verified
     await A.sendEmailVerification(user);
     say('Signed in with GitHub. We sent a link to ' + user.email + '. Open it once, then go to the home page.');
   });
+  if (signup) $('password').oninput = $('confirm').oninput = () => $('confirm').setCustomValidity('');
   $('form').onsubmit = run(async () => {
     const email = $('email').value.trim(), password = $('password').value;
     if (!signup) { await A.signInWithEmailAndPassword(auth, email, password); return home(); }
-    if (password !== $('confirm').value) return say('The two passwords are not the same.');
+    if (password !== $('confirm').value) {
+      // Shows the message next to the field and focuses it
+      $('confirm').setCustomValidity('The two passwords are not the same.');
+      return $('confirm').reportValidity();
+    }
     const {user} = await A.createUserWithEmailAndPassword(auth, email, password);
     await A.updateProfile(user, {displayName: $('name').value.trim()});
     await A.sendEmailVerification(user);

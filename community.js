@@ -68,7 +68,7 @@ async function start() {
     const photo = user.photoURL || user.providerData.find(p => p.photoURL)?.photoURL;
     const avatar = $('avatar');
     avatar.textContent = photo ? '' : name[0].toUpperCase();
-    if (photo) avatar.append(Object.assign(document.createElement('img'), {src: photo, alt: '', referrerPolicy: 'no-referrer'}));
+    if (photo) avatar.append(Object.assign(document.createElement('img'), {src: photo, alt: '', width: 96, height: 96, referrerPolicy: 'no-referrer'}));
     $('accName').textContent = name;
     $('who').textContent = user.email;
     const ids = user.providerData.map(p => p.providerId);
@@ -141,7 +141,7 @@ async function start() {
     const box = $('ghRepos'), id = githubId();
     $('ghBox').hidden = !id;
     if (!id) return;
-    box.textContent = 'Loading your repositories...';
+    box.textContent = 'Loading your repositories…';
     try {
       const {login} = await gh('user/' + id), all = [];
       for (let page = 1; page <= 3; page++) {
@@ -190,7 +190,7 @@ async function start() {
       const button = (text, fn) => Object.assign(document.createElement('button'), {textContent: text, type: 'button', onclick: run(async () => { await fn(); await lists(); })});
       row.append(link, Object.assign(document.createElement('span'), {className: 'muted', textContent: approved ? 'Live' : 'Pending'}));
       if (admin) {
-        const check = Object.assign(document.createElement('span'), {className: 'muted', textContent: 'Checking owner...'});
+        const check = Object.assign(document.createElement('span'), {className: 'muted', textContent: 'Checking owner…'});
         row.append(check);
         isOwner(d.data()).then(ok => {
           check.textContent = ok ? 'Owner verified' : 'Owner not verified';
