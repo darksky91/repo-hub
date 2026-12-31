@@ -2,7 +2,7 @@
 import {firebaseConfig, adminEmail} from './firebase-config.js';
 
 const $ = id => document.getElementById(id);
-const say = text => $('addMsg').textContent = text;
+const say = text => $('addMsg').textContent = $('accMsg').textContent = text;
 const CDN = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 
 async function start() {
@@ -27,28 +27,73 @@ async function start() {
   const fail = e => say(linkErrors[e.code] || (e.code === 'permission-denied' ? 'Not allowed. It may already be submitted, or you added one less than a minute ago.' : 'Something went wrong: ' + (e.code || e.message)));
   const run = fn => async ev => { ev?.preventDefault(); say(''); try { await fn(); } catch (e) { fail(e); } };
 
-  $('github').onclick = run(async () => {
+  const connect = run(async () => {
     await A.linkWithPopup(user, new A.GithubAuthProvider());
     await user.getIdToken(true); // the new token carries the GitHub ID
     showGithub();
+    showProfile();
     await myRepos();
   });
+  $('github').onclick = $('accGithub').onclick = connect;
 
-  $('signout').onclick = run(async () => { await A.signOut(auth); $('add').close(); });
+  $('signout').onclick = run(async () => { await A.signOut(auth); $('account').close(); });
 
-  $('authBtn').onclick = $('addBtn').onclick = () => {
+  const openAdd = () => {
     say('');
     if (!user) return location.assign('login.html');
     $('add').showModal();
     showGithub();
-    run(async () => { await lists(); await myRepos(); })();
+    run(myRepos)();
   };
+  $('addBtn').onclick = openAdd;
+  $('accAdd').onclick = () => { $('account').close(); openAdd(); };
+
+  $('authBtn').onclick = () => {
+    say('');
+    if (!user) return location.assign('login.html');
+    showProfile();
+    $('account').showModal();
+    run(lists)();
+  };
+
+  // Photo, name and badges at the top of the account screen
+  function showProfile() {
+    const name = user.displayName || user.email.split('@')[0];
+    const photo = user.photoURL || user.providerData.find(p => p.photoURL)?.photoURL;
+    const avatar = $('avatar');
+    avatar.textContent = photo ? '' : name[0].toUpperCase();
+    if (photo) avatar.append(Object.assign(document.createElement('img'), {src: photo, alt: '', referrerPolicy: 'no-referrer'}));
+    $('accName').textContent = name;
+    $('who').textContent = user.email;
+    const ids = user.providerData.map(p => p.providerId);
+    const badges = [user.emailVerified ? '✓ Email verified' : 'Email not verified', ids.includes('google.com') && 'Google', ids.includes('github.com') && 'GitHub connected', isAdmin() && 'Admin'];
+    $('badges').replaceChildren(...badges.filter(Boolean).map(t => Object.assign(document.createElement('span'), {textContent: t})));
+    $('accGithub').hidden = !!githubId();
+  }
+
+  // Your projects as cards, with totals above them
+  async function myProjects(docs) {
+    const info = await Promise.all(docs.map(d => gh('repos/' + d.data().repo).catch(() => null)));
+    const found = info.filter(Boolean);
+    $('sProjects').textContent = docs.filter(d => d.data().approved).length;
+    $('sStars').textContent = found.reduce((n, r) => n + r.stargazers_count, 0);
+    $('sLangs').textContent = new Set(found.map(r => r.language).filter(Boolean)).size;
+    const make = (tag, text, props) => Object.assign(document.createElement(tag), {textContent: text, ...props});
+    $('mine').replaceChildren(...docs.map((d, i) => {
+      const {repo, approved} = d.data(), r = info[i], card = make('article', '', {className: 'project'});
+      const foot = make('div', '', {className: 'foot'});
+      foot.append(make('span', r?.language || 'Other'), make('span', '★ ' + (r?.stargazers_count ?? 0)), make('a', 'Open ↗', {href: 'https://github.com/' + repo, target: '_blank', rel: 'noopener'}));
+      if (isAdmin()) foot.append(make('button', 'Remove', {type: 'button', onclick: run(async () => { if (await confirmRemove(repo)) { await F.deleteDoc(d.ref); await lists(); } })}));
+      card.append(make('span', approved ? '● Live' : '○ Pending', {className: approved ? 'live' : 'muted'}), make('h4', repo.split('/')[1]), make('p', r?.description || 'No description'), foot);
+      return card;
+    }));
+    $('empty').hidden = docs.length > 0;
+  }
 
   A.onAuthStateChanged(auth, async u => {
     user = u;
     $('authBtn').textContent = u ? 'My account' : 'Sign in';
     if (!u) return;
-    $('who').textContent = u.email;
     // pick up an email that was verified after sign-up
     if (!u.emailVerified) {
       try { await u.reload(); if (u.emailVerified) await u.getIdToken(true); } catch (e) { console.warn(e); }
@@ -70,7 +115,6 @@ async function start() {
     await batch.commit();
     if (!repos.some(r => r.full_name === repo.full_name)) { repos.push(repo); refresh(); }
     say(repo.full_name + ' is now live on Repo Hub.');
-    await lists();
     await myRepos();
   }
 
@@ -157,7 +201,7 @@ async function start() {
 
   async function lists() {
     const find = (...w) => F.getDocs(F.query(col, F.where(...w))).then(s => s.docs);
-    rows('mine', await find('uid', '==', user.uid));
+    await myProjects(await find('uid', '==', user.uid));
     $('adminBox').hidden = !isAdmin();
     if (isAdmin()) {
       rows('pending', await find('approved', '==', false), true);
