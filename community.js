@@ -36,7 +36,13 @@ async function start() {
   });
   $('github').onclick = $('accGithub').onclick = connect;
 
-  $('signout').onclick = run(async () => { await A.signOut(auth); $('account').close(); });
+  // Ask first. Only "Yes, log out" signs out (Cancel and Esc stay signed in)
+  $('signout').onclick = () => { $('logout').returnValue = ''; $('logout').showModal(); };
+  $('logout').onclose = run(async () => {
+    if ($('logout').returnValue !== 'yes') return;
+    await A.signOut(auth);
+    $('account').close();
+  });
 
   const openAdd = () => {
     say('');

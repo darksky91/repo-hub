@@ -8,7 +8,7 @@
 <title>Repo Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <nav class="wrap" id="top"><a class="brand" id="brand" href="./">Repo Hub</a><span class="navlinks"><a href="#projects">Projects</a><a href="#how">How it works</a><a href="about.html">About</a></span><span class="navbtns"><button id="authBtn">Sign in</button><button id="addBtn" class="primary">Add a repo</button></span></nav>
@@ -72,7 +72,7 @@
     <h2 id="accName"></h2>
     <p id="who" class="muted"></p>
     <div id="badges"></div>
-    <div class="actions"><button type="button" class="primary" id="accAdd">+ Add a repo</button><button type="button" id="accGithub">Connect GitHub</button><button type="button" id="signout">Sign out</button></div>
+    <div class="actions"><button type="button" class="primary" id="accAdd">+ Add a repo</button><button type="button" id="accGithub">Connect GitHub</button><button type="button" id="signout">Log out</button></div>
     <p id="accMsg" role="status"></p>
     <div class="stats"><div><b id="sProjects">0</b>Live projects</div><div><b id="sStars">0</b>GitHub stars</div><div><b id="sLangs">0</b>Languages</div></div>
     <h3>Your projects</h3>
@@ -91,6 +91,12 @@
   <form method="dialog" class="actions"><button value="back" autofocus>Back</button><button value="add" class="primary">Add to Repo Hub</button></form>
 </dialog>
 
+<dialog id="logout" class="ask" aria-labelledby="logoutTitle">
+  <h2 id="logoutTitle">Log out?</h2>
+  <p>You will need to sign in again to add or manage your projects.</p>
+  <form method="dialog" class="actions"><button value="cancel" autofocus>Cancel</button><button value="yes" class="danger">Yes, log out</button></form>
+</dialog>
+
 <dialog id="confirm" aria-labelledby="confirmTitle">
   <h2 id="confirmTitle">Remove this repository?</h2>
   <p><strong id="confirmName"></strong> will be removed from Repo Hub. The repository on GitHub is not affected.</p>
@@ -98,6 +104,6 @@
 </dialog>
 
 <script src="app.js?v=1"></script>
-<script type="module" src="community.js?v=9"></script>
+<script type="module" src="community.js?v=10"></script>
 </body>
 </html>
