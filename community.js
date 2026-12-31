@@ -157,13 +157,16 @@ async function start() {
       }
       const added = new Set(repos.map(r => r.full_name));
       box.innerHTML = all.length ? '' : '<p class="muted">No public repositories found.</p>';
+      const make = (tag, text, props) => Object.assign(document.createElement(tag), {textContent: text, ...props});
       all.forEach(r => {
-        const row = document.createElement('div'), done = added.has(r.full_name);
-        row.className = 'row';
-        const link = Object.assign(document.createElement('a'), {textContent: r.name, href: 'https://github.com/' + r.full_name, target: '_blank', rel: 'noopener'});
-        const add = Object.assign(document.createElement('button'), {type: 'button', textContent: done ? 'Added' : 'Add to Repo Hub', disabled: done, onclick: run(() => submit(r.full_name))});
-        row.append(link, Object.assign(document.createElement('span'), {className: 'muted', textContent: r.fork ? 'Fork' : r.language || ''}), add);
-        box.append(row);
+        const done = added.has(r.full_name), card = make('article', '', {className: done ? 'repo-card done' : 'repo-card'});
+        const head = make('div', '', {className: 'repo-head'}), title = make('div', ''), meta = make('div', '', {className: 'repo-meta'});
+        title.append(make('h4', r.name), make('small', r.fork ? 'Fork' : 'Public repository'));
+        head.append(make('span', r.name[0].toUpperCase(), {className: 'repo-icon', ariaHidden: 'true'}), title);
+        meta.append(make('span', r.language || 'Other', {className: 'chip'}), make('span', '★ ' + r.stargazers_count, {className: 'chip'}));
+        card.append(head, make('p', r.description || 'No description yet'), meta,
+          make('button', done ? '✓ Added' : '+ Add to Repo Hub', {type: 'button', className: done ? '' : 'primary', disabled: done, onclick: run(() => submit(r.full_name))}));
+        box.append(card);
       });
     } catch {
       box.textContent = 'Could not load your repositories (GitHub limit). Try again later or type the name below.';
