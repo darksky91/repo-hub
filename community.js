@@ -89,7 +89,7 @@ async function start() {
       const {repo, approved} = d.data(), r = info[i], card = make('article', '', {className: 'project'});
       const foot = make('div', '', {className: 'foot'});
       foot.append(make('span', r?.language || 'Other'), make('span', '★ ' + (r?.stargazers_count ?? 0)), make('a', 'Open ↗', {href: 'https://github.com/' + repo, target: '_blank', rel: 'noopener'}));
-      if (isAdmin()) foot.append(make('button', 'Remove', {type: 'button', onclick: run(async () => { if (await confirmRemove(repo)) { await F.deleteDoc(d.ref); await lists(); } })}));
+      if (isAdmin()) foot.append(make('button', 'Remove', {type: 'button', onclick: run(() => remove(d))}));
       card.append(make('span', approved ? '● Live' : '○ Pending', {className: approved ? 'live' : 'muted'}), make('h4', repo.split('/')[1]), make('p', r?.description || 'No description'), foot);
       return card;
     }));
@@ -181,25 +181,45 @@ async function start() {
     try { return String((await gh('repos/' + repo)).owner.id) === githubId; } catch { return false; }
   }
 
-  function rows(target, docs, admin) {
-    $(target).innerHTML = docs.length ? '' : '<p class="muted">Nothing here yet.</p>';
-    docs.forEach(d => {
-      const {repo, approved} = d.data(), row = document.createElement('div');
-      row.className = 'row';
-      const link = Object.assign(document.createElement('a'), {textContent: repo, href: 'https://github.com/' + repo, target: '_blank', rel: 'noopener'});
-      const button = (text, fn) => Object.assign(document.createElement('button'), {textContent: text, type: 'button', onclick: run(async () => { await fn(); await lists(); })});
-      row.append(link, Object.assign(document.createElement('span'), {className: 'muted', textContent: approved ? 'Live' : 'Pending'}));
-      if (admin) {
-        const check = Object.assign(document.createElement('span'), {className: 'muted', textContent: 'Checking owner…'});
-        row.append(check);
-        isOwner(d.data()).then(ok => {
-          check.textContent = ok ? 'Owner verified' : 'Owner not verified';
-          if (ok && !approved) check.after(button('Approve', () => F.updateDoc(d.ref, {approved: true})));
-        });
-      }
-      if (isAdmin()) row.append(button('Remove', async () => { if (await confirmRemove(repo)) await F.deleteDoc(d.ref); }));
-      $(target).append(row);
+  // Removes a submission and takes it off the home page at once
+  async function remove(d) {
+    const {repo} = d.data();
+    if (!await confirmRemove(repo)) return;
+    await F.deleteDoc(d.ref);
+    const name = repo.toLowerCase();
+    // Projects listed in repos.json stay, they are not community submissions
+    if (!config.repos.some(r => clean(r).toLowerCase() === name)) {
+      repos = repos.filter(r => r.full_name.toLowerCase() !== name);
+      refresh();
+    }
+    await lists();
+    $('adminMsg').textContent = repo + ' was removed from Repo Hub.';
+    $('adminMsg').scrollIntoView({block: 'nearest'});
+  }
+
+  // Cards for the admin: waiting and live community projects
+  async function cards(target, docs) {
+    const info = await Promise.all(docs.map(d => gh('repos/' + d.data().repo).catch(() => null)));
+    const make = (tag, text, props) => Object.assign(document.createElement(tag), {textContent: text, ...props});
+    const list = docs.map((d, i) => {
+      const {repo, approved, auto, githubId} = d.data(), r = info[i], [owner, name] = repo.split('/');
+      const card = make('article', '', {className: 'repo-card'});
+      const head = make('div', '', {className: 'repo-head'}), title = make('div', ''), meta = make('div', '', {className: 'repo-meta'});
+      title.append(make('h4', name), make('small', 'by ' + owner));
+      head.append(make('span', name[0].toUpperCase(), {className: 'repo-icon', ariaHidden: 'true'}), title);
+      // Submissions made by the admin carry no GitHub ID, so there is nothing to compare
+      const checked = auto || !approved, ok = !!r && String(r.owner.id) === githubId;
+      meta.append(make('span', approved ? '● Live' : '○ Pending', {className: 'chip'}),
+        make('span', !r ? 'Not found on GitHub' : !checked ? 'Added by admin' : ok ? '✓ Owner verified' : 'Owner not verified', {className: r && (!checked || ok) ? 'chip good' : 'chip bad'}));
+      if (r) meta.append(make('span', r.language || 'Other', {className: 'chip'}), make('span', '★ ' + r.stargazers_count, {className: 'chip'}));
+      const foot = make('div', '', {className: 'card-actions'});
+      foot.append(make('a', 'Open ↗', {className: 'btn', href: 'https://github.com/' + repo, target: '_blank', rel: 'noopener', ariaLabel: 'Open ' + repo + ' on GitHub'}));
+      if (!approved && ok) foot.append(make('button', 'Approve', {type: 'button', className: 'primary', onclick: run(async () => { await F.updateDoc(d.ref, {approved: true}); await lists(); })}));
+      foot.append(make('button', 'Remove', {type: 'button', className: 'remove', ariaLabel: 'Remove ' + repo, onclick: run(() => remove(d))}));
+      card.append(head, make('p', r?.description || 'No description'), meta, foot);
+      return card;
     });
+    $(target).replaceChildren(...(list.length ? list : [make('p', 'Nothing here yet.', {className: 'muted'})]));
   }
 
   async function lists() {
@@ -207,8 +227,11 @@ async function start() {
     await myProjects(await find('uid', '==', user.uid));
     $('adminBox').hidden = !isAdmin();
     if (isAdmin()) {
-      rows('pending', await find('approved', '==', false), true);
-      rows('live', await find('approved', '==', true));
+      $('adminMsg').textContent = '';
+      const waiting = await find('approved', '==', false), live = await find('approved', '==', true);
+      $('pendingCount').textContent = waiting.length;
+      $('liveCount').textContent = live.length;
+      await Promise.all([cards('pending', waiting), cards('live', live)]);
     }
   }
 
