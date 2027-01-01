@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to content</a>
@@ -81,7 +81,11 @@
     <h3>Your projects</h3>
     <div id="mine"></div>
     <p id="empty" class="muted" hidden>Your shelf is empty. Add your first project.</p>
-    <div id="adminBox" hidden><h3>Waiting for approval</h3><div id="pending"></div><h3>Live community projects</h3><div id="live"></div></div>
+    <div id="adminBox" hidden>
+      <p id="adminMsg" role="status"></p>
+      <h3>Waiting for approval <span class="count" id="pendingCount"></span></h3><div id="pending" class="admin-grid"></div>
+      <h3>Live community projects <span class="count" id="liveCount"></span></h3><div id="live" class="admin-grid"></div>
+    </div>
   </div>
 </dialog>
 
@@ -107,6 +111,6 @@
 </dialog>
 
 <script src="app.js?v=2"></script>
-<script type="module" src="community.js?v=14"></script>
+<script type="module" src="community.js?v=15"></script>
 </body>
 </html>

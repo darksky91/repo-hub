@@ -114,3 +114,10 @@ button:disabled:not(.card),button:disabled:not(.card):hover{cursor:default;trans
 .skip{position:absolute;left:12px;top:-80px;z-index:10;padding:10px 16px;border-radius:10px;background:var(--accent);color:#0b0a14;font-weight:600}
 .skip:focus{top:12px}
 @media (prefers-reduced-motion:reduce){.project,.repo-card,button:not(.card),.btn,.card{transition:none!important}.project:hover,.repo-card:hover,.card:hover,.card:focus-visible,button:not(.card):hover,.btn:hover{transform:none}}
+.admin-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.count{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:99px;font-size:14px;border:1px solid var(--line);background:#8b7cff1f}
+.chip.good{color:var(--mark);border-color:#3ee6c455}.chip.bad{color:#ffb4a4;border-color:#a3341f}
+.card-actions{display:flex;flex-wrap:wrap;gap:8px}.card-actions>*{flex:1}
+.repo-card .card-actions button{width:auto}
+button.remove:not(.card){color:#ffb4a4;border-color:#a3341f;background:#a3341f26}
+button.remove:not(.card):hover{color:#fff;background:#a3341f;border-color:#a3341f}
